@@ -1,0 +1,2037 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مِهَن — مركز الأدوات والمعرفة</title>
+<meta name="description" content="موقع واحد يجمع أدوات ومعرفة التصميم، المونتاج، البلندر و3D، القانون، القرآن والحديث وقصص الأنبياء، الكورة، والقصص الكوميدية والأطفال.">
+<meta name="theme-color" content="#0b1220">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+/* مِهَن — design system */
+:root{
+  --bg:#0b1220;
+  --bg-2:#0f1a2c;
+  --surface:#131f33;
+  --surface-2:#182741;
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.16);
+  --text:#ece9e2;
+  --muted:#9fb0c7;
+  --gold:#d4af37;
+  --gold-soft:rgba(212,175,55,.14);
+  --teal:#39c2b0;
+  --teal-soft:rgba(57,194,176,.14);
+  --danger:#ef6461;
+  --ok:#4ade80;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 18px 40px -24px rgba(0,0,0,.85);
+  --font:"Almarai",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --quran:"Amiri Quran","Traditional Arabic",serif;
+  --max:1180px;
+}
+html[data-theme="light"]{
+  --bg:#f4f1ea;
+  --bg-2:#efeae0;
+  --surface:#ffffff;
+  --surface-2:#f7f4ed;
+  --line:rgba(11,18,32,.10);
+  --line-strong:rgba(11,18,32,.18);
+  --text:#131c2b;
+  --muted:#5d6b80;
+  --gold:#a8801a;
+  --gold-soft:rgba(168,128,26,.12);
+  --teal:#127c72;
+  --teal-soft:rgba(18,124,114,.10);
+  --shadow:0 16px 34px -26px rgba(11,18,32,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font);
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(212,175,55,.10), transparent 60%),
+    radial-gradient(900px 500px at 0% 0%, rgba(57,194,176,.08), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+img{max-width:100%}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:18px;
+  padding:12px clamp(14px,3vw,28px);
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--gold),#8f6f12);
+  color:#0b1220;font-weight:800;font-size:23px;
+  box-shadow:0 8px 22px -12px rgba(212,175,55,.9);
+}
+.brand-text{display:flex;flex-direction:column;font-weight:800;font-size:20px;letter-spacing:.3px;line-height:1.15}
+.brand-text small{font-weight:400;font-size:11px;color:var(--muted);letter-spacing:0}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  padding:8px 12px;border-radius:999px;font-size:14px;color:var(--muted);
+  white-space:nowrap;border:1px solid transparent;transition:.18s;
+}
+.nav a:hover{color:var(--text);background:var(--surface)}
+.nav a.active{color:#0b1220;background:var(--gold);border-color:var(--gold);font-weight:700}
+html[data-theme="light"] .nav a.active{color:#fff}
+.topbar-actions{display:flex;gap:6px}
+.icon-btn{
+  width:38px;height:38px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);font-size:17px;cursor:pointer;transition:.18s;
+}
+.icon-btn:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.only-mobile{display:none}
+
+/* ---------- layout ---------- */
+main{max-width:var(--max);margin:0 auto;padding:clamp(18px,3vw,34px) clamp(14px,3vw,24px) 70px}
+.section-head{margin:6px 0 22px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.5px;color:var(--gold);text-transform:uppercase;font-weight:700}
+.section-head h1{font-size:clamp(24px,4vw,34px);margin:6px 0 6px;line-height:1.3;font-weight:800}
+.section-head p{margin:0;color:var(--muted);max-width:70ch}
+h2{font-size:clamp(19px,2.6vw,23px);margin:0 0 4px;font-weight:800}
+h3{font-size:17px;margin:0 0 4px;font-weight:700}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tiny{font-size:12px}
+
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.auto{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spread{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+
+.card{
+  background:linear-gradient(180deg,var(--surface),var(--bg-2));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow);
+}
+.card.flat{background:var(--surface);box-shadow:none}
+.card h3{display:flex;align-items:center;gap:8px}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.tool-card{border-color:var(--line)}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;
+  background:var(--gold-soft);color:var(--gold);font-size:11px;font-weight:700;border:1px solid rgba(212,175,55,.25)
+}
+.badge.teal{background:var(--teal-soft);color:var(--teal);border-color:rgba(57,194,176,.25)}
+.badge.gray{background:rgba(255,255,255,.06);color:var(--muted);border-color:var(--line)}
+
+/* ---------- forms ---------- */
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px;font-weight:700}
+input[type=text],input[type=number],input[type=date],input[type=time],input[type=color],select,textarea{
+  width:100%;padding:10px 12px;border-radius:var(--radius-sm);
+  border:1px solid var(--line-strong);background:var(--bg-2);color:var(--text);
+  font-family:inherit;font-size:14px;transition:.16s;
+}
+textarea{min-height:110px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+input[type=color]{padding:4px;height:42px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.field{margin-bottom:12px}
+.field-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--line-strong);
+  background:var(--surface-2);color:var(--text);font-size:14px;font-weight:700;cursor:pointer;transition:.16s;
+}
+.btn:hover{background:var(--surface);border-color:var(--gold)}
+.btn.primary{background:linear-gradient(150deg,var(--gold),#a9861f);border-color:transparent;color:#10182a}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:9px}
+.btn.danger{color:var(--danger);border-color:rgba(239,100,97,.4)}
+
+/* ---------- tabs / chips ---------- */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{
+  padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;transition:.16s
+}
+.tab:hover{color:var(--text)}
+.tab.active{background:var(--gold-soft);border-color:rgba(212,175,55,.5);color:var(--gold)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:5px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+
+/* ---------- tables ---------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-sm)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:420px}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line)}
+th{background:var(--surface-2);color:var(--muted);font-weight:700;font-size:12.5px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(212,175,55,.05)}
+td.num,th.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace;direction:ltr;text-align:center}
+
+/* ---------- misc ---------- */
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:700}
+.note{
+  border-radius:var(--radius-sm);padding:11px 13px;font-size:13px;
+  background:var(--teal-soft);border:1px solid rgba(57,194,176,.28);color:var(--text)
+}
+.note.warn{background:rgba(239,100,97,.10);border-color:rgba(239,100,97,.35)}
+.note.gold{background:var(--gold-soft);border-color:rgba(212,175,55,.32)}
+.divider{height:1px;background:var(--line);margin:16px 0}
+.scroll-x{overflow-x:auto}
+pre.out{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:12px;font-size:13px;white-space:pre-wrap;word-break:break-word;margin:0;
+  font-family:ui-monospace,monospace;direction:rtl;line-height:1.9
+}
+.quran-text{font-family:var(--quran);font-size:clamp(20px,2.6vw,26px);line-height:2.2;color:var(--text)}
+.ayah{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.ayah:last-child{border-bottom:none}
+.ayah .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:800;font-family:var(--font)}
+.ayah .t{font-family:var(--quran);font-size:clamp(19px,2.4vw,24px);line-height:2.1}
+.ayah .tafsir{font-size:13px;color:var(--muted);font-family:var(--font);line-height:1.8;margin-top:4px}
+
+.skeleton{color:var(--muted);font-size:13px}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--line-strong);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- home ---------- */
+.hero{
+  position:relative;overflow:hidden;border-radius:24px;padding:clamp(24px,4vw,44px);
+  border:1px solid var(--line);
+  background:
+    radial-gradient(600px 300px at 90% 0%, rgba(212,175,55,.16), transparent 70%),
+    linear-gradient(160deg,var(--surface),var(--bg-2));
+  box-shadow:var(--shadow);
+}
+.hero h1{font-size:clamp(26px,5vw,44px);margin:8px 0 10px;line-height:1.25;font-weight:800}
+.hero p{max-width:62ch;color:var(--muted);font-size:clamp(14px,2vw,16.5px)}
+.hero .row{margin-top:20px}
+.hero-stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.hero-stats div{font-size:13px;color:var(--muted)}
+.hero-stats b{display:block;font-size:22px;color:var(--text);font-weight:800}
+
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:26px}
+.sec-card{
+  position:relative;display:flex;flex-direction:column;gap:6px;
+  padding:18px;border-radius:var(--radius);border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--surface),var(--bg-2));transition:.18s;box-shadow:var(--shadow)
+}
+.sec-card:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.45)}
+.sec-card .num{position:absolute;inset-inline-start:16px;top:14px;font-size:12px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.sec-card .ico{font-size:26px;line-height:1}
+.sec-card h3{font-size:17.5px;margin-top:6px}
+.sec-card p{font-size:13px;color:var(--muted);margin:0}
+.sec-card.soon{opacity:.72;border-style:dashed}
+
+/* ---------- palettes / swatches ---------- */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.swatch{border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:.16s}
+.swatch:hover{transform:translateY(-2px)}
+.swatch .fill{height:64px}
+.swatch .meta{padding:6px 8px;font-size:11.5px;display:flex;justify-content:space-between;gap:6px;background:var(--surface-2)}
+.swatch .meta b{font-family:ui-monospace,monospace;font-weight:700;letter-spacing:.3px}
+.ratio-bar{display:flex;height:34px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:10px 0}
+.ratio-bar span{display:grid;place-items:center;font-size:11.5px;font-weight:800}
+
+/* ---------- preview canvas ---------- */
+.canvas-box{position:relative;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--line);background:#000;display:grid;place-items:center;min-height:180px}
+.canvas-box canvas{display:block;max-width:100%;height:auto}
+.overlay-list{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.check{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:6px 10px;border-radius:9px;cursor:pointer}
+.check input{accent-color:var(--gold)}
+
+/* ---------- football ---------- */
+.match{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.match:last-child{border-bottom:none}
+.match .team{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.match .team.away{justify-content:flex-start}
+.match .team.home{justify-content:flex-end;text-align:left}
+.match img{width:22px;height:22px;object-fit:contain}
+.match .mid{text-align:center;font-size:12px;color:var(--muted);min-width:74px}
+.match .mid b{display:block;font-size:16px;color:var(--text);font-variant-numeric:tabular-nums}
+.match.live .mid b{color:var(--danger)}
+
+/* ---------- stories ---------- */
+.story{font-size:15px;line-height:2;white-space:pre-wrap}
+.story p{margin:0 0 12px}
+
+/* ---------- print (law memo) ---------- */
+.print-only{display:none}
+@media print{
+  .topbar,.site-footer,.no-print,.nav{display:none !important}
+  body{background:#fff;color:#000}
+  main{max-width:none;padding:0}
+  .card{box-shadow:none;border:none;background:#fff;padding:0}
+  .print-only{display:block}
+  #memoOut{font-size:13pt;line-height:1.9}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:820px){
+  .grid.two,.grid.three{grid-template-columns:1fr}
+  .only-mobile{display:inline-flex}
+  .nav{
+    position:absolute;top:100%;inset-inline:0;flex-direction:column;gap:2px;
+    background:var(--bg-2);border-bottom:1px solid var(--line);padding:10px 14px 16px;display:none
+  }
+  .nav.open{display:flex}
+  .nav a{padding:10px 12px;border-radius:10px}
+  .brand-text small{display:none}
+}
+
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23d4af37' font-family='serif'%3Eم%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">
+    <span class="brand-mark">م</span>
+    <span class="brand-text">مِهَن<small>مركز الأدوات والمعرفة</small></span>
+  </a>
+  <nav id="nav" class="nav" aria-label="أقسام الموقع"></nav>
+  <div class="topbar-actions">
+    <button id="themeBtn" class="icon-btn" title="تبديل الوضع الليلي" aria-label="تبديل الوضع">◐</button>
+    <button id="menuBtn" class="icon-btn only-mobile" aria-label="القائمة">☰</button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>مِهَن — أدوات ومعرفة في مكان واحد</span>
+    <span class="dot">•</span>
+    <span>كل الأدوات تشتغل على الموبايل والكمبيوتر، وبتحفظ شغلك على جهازك.</span>
+  </div>
+</footer>
+
+<script>
+/* ===== data.js ===== */
+/* مِهَن — البيانات الثابتة */
+window.MAHAN = window.MAHAN || {};
+window.MAHAN.views = window.MAHAN.views || {};
+
+MAHAN.SECTIONS = [
+  {id:'design',   num:'٠١', title:'التصميم',            icon:'◈', route:'#/design',   desc:'مقاسات، نسبة ذهبية، تكوين، ألوان، وأدوات جاهزة.'},
+  {id:'edit',     num:'٠٢', title:'المونتاج',            icon:'✂', route:'#/edit',     desc:'القص والتقطيع، إعدادات التصدير، واختصارات البرامج.'},
+  {id:'three',    num:'٠٣', title:'بلندر و3D',           icon:'◱', route:'#/3d',       desc:'مودلينج، تنظيم المنازل، الديكور، وإعلانات المنتجات.'},
+  {id:'law',      num:'٠٤', title:'المحامي',             icon:'⚖', route:'#/law',      desc:'صياغة المذكرات، ملف القضية، والمواعيد.'},
+  {id:'quran',    num:'٠٥', title:'قرآن وحديث وقصص',     icon:'☾', route:'#/quran',    desc:'نص القرآن، تفسير، تلاوة صوتية، أحاديث مصححة، وقصص الأنبياء.'},
+  {id:'football', num:'٠٦', title:'الكورة',              icon:'⚽', route:'#/football', desc:'مواعيد المباريات، النتائج، ترتيب الدوريات، والهدافين.'},
+  {id:'seven',    num:'٠٧', title:'قسم ٧',               icon:'❓', route:'#/seven',    desc:'في انتظار توضيح صاحب الموقع.', soon:true},
+  {id:'stories',  num:'٠٨', title:'قصص كوميدية وأطفال',  icon:'✎', route:'#/stories',  desc:'مولّد قصص، حكايات قبل النوم، وقوالب جاهزة.'}
+];
+
+/* ---------- ١ التصميم ---------- */
+MAHAN.SIZES = [
+  {group:'سوشيال ميديا', items:[
+    {name:'منشور إنستجرام مربع', w:1080, h:1080, note:'1:1'},
+    {name:'إنستجرام طولي', w:1080, h:1350, note:'4:5 — أكبر مساحة في الفيد'},
+    {name:'ستوري / ريلز / تيك توك', w:1080, h:1920, note:'9:16'},
+    {name:'صورة يوتيوب المصغرة', w:1280, h:720, note:'16:9'},
+    {name:'منشور فيسبوك (رابط)', w:1200, h:630, note:'1.91:1'},
+    {name:'غلاف فيسبوك', w:820, h:312, note:'نسخة الكمبيوتر'},
+    {name:'غلاف لينكد إن', w:1584, h:396, note:'4:1'},
+    {name:'منشور إكس (تويتر)', w:1600, h:900, note:'16:9'}
+  ]},
+  {group:'طباعة', items:[
+    {name:'A4 — 300 نقطة/بوصة', w:2480, h:3508, note:'210×297 مم'},
+    {name:'A3 — 300 نقطة/بوصة', w:3508, h:4961, note:'297×420 مم'},
+    {name:'A5 — 300 نقطة/بوصة', w:1748, h:2480, note:'148×210 مم'},
+    {name:'بوستر A2 — 300 نقطة/بوصة', w:4961, h:7016, note:'420×594 مم'},
+    {name:'كارت شخصي 90×50 مم', w:1063, h:591, note:'+ 3 مم بليد من كل ناحية'},
+    {name:'غلاف كتاب 15×23 سم', w:1772, h:2717, note:'+ الكعب والبليد'}
+  ]},
+  {group:'شاشات وعرض', items:[
+    {name:'عرض تقديمي 16:9', w:1920, h:1080, note:'PowerPoint / Slides'},
+    {name:'شاشة كاملة HD', w:1920, h:1080, note:''},
+    {name:'2K', w:2560, h:1440, note:'16:9'},
+    {name:'4K', w:3840, h:2160, note:'16:9'},
+    {name:'بانر موقع (Leaderboard)', w:970, h:250, note:''}
+  ]}
+];
+
+MAHAN.DESIGN_RULES = [
+  {t:'النسبة الذهبية', d:'1.618 هي النسبة اللي العين بترتاح لها. استخدمها في تقسيم المساحات: 38٪ / 62٪ أفضل من النص على النص.', icon:'φ'},
+  {t:'قاعدة الأثلاث', d:'اقسم الكادر لـ3×3 وخطّط العنصر المهم على خط تقاطع، مش في النص بالظبط.', icon:'▦'},
+  {t:'60 / 30 / 10', d:'60٪ لون أساسي، 30٪ لون ثانوي، 10٪ لون مميز للزرار أو الرقم المهم. أي زيادة في الـ10٪ بتكسر التركيز.', icon:'◐'},
+  {t:'تباعد الخطوط', d:'عنوان كبير + مسافة سخية + سطر واحد فكرة = تصميم مقروء. زحمة النص أول سبب لفشل التصميم.', icon:'≡'},
+  {t:'الفراغ (White space)', d:'الفراغ مش ضياع مساحة، هو اللي بيخلي العنصر يبان مهم. سيب 20–30٪ من التصميم فاضي.', icon:'▢'},
+  {t:'التباين', d:'اختبر التباين قبل ما تسلّم: نص غامق على فاتح أو العكس. النسبة الدنيا المقروءة 4.5:1.', icon:'◑'}
+];
+
+MAHAN.DESIGN_TOOLS = [
+  {name:'Figma', use:'تصميم واجهات وتطبيقات، مجاني للفرد', free:true},
+  {name:'Photopea', use:'بديل فوتوشوب في المتصفح، مجاني', free:true},
+  {name:'Canva', use:'تصميم سريع للسوشيال، فيه نسخة مجانية', free:true},
+  {name:'GIMP', use:'تحرير صور مفتوح المصدر', free:true},
+  {name:'Inkscape', use:'رسم فيكتور مفتوح المصدر', free:true},
+  {name:'Krita', use:'رسم رقمي واحترافي', free:true},
+  {name:'Coolors', use:'توليد باليتات ألوان بسرعة', free:true},
+  {name:'Google Fonts', use:'خطوط عربية وإنجليزية مجانية للاستخدام التجاري', free:true}
+];
+
+/* ---------- ٢ المونتاج ---------- */
+MAHAN.EXPORT_PRESETS = [
+  {name:'يوتيوب 1080p', res:'1920×1080', fps:'30', bitrate:'8 Mbps', audio:'192 kbps', container:'MP4 (H.264)'},
+  {name:'يوتيوب 1080p 60', res:'1920×1080', fps:'60', bitrate:'12 Mbps', audio:'192 kbps', container:'MP4 (H.264)'},
+  {name:'يوتيوب 4K', res:'3840×2160', fps:'30', bitrate:'40 Mbps', audio:'320 kbps', container:'MP4 (H.264)'},
+  {name:'ريلز / تيك توك / شورتس', res:'1080×1920', fps:'30', bitrate:'6–8 Mbps', audio:'128 kbps', container:'MP4 (H.264)'},
+  {name:'واتساب (إرسال سريع)', res:'720×1280', fps:'30', bitrate:'2–3 Mbps', audio:'96 kbps', container:'MP4 (H.264)'},
+  {name:'أرشفة ماستر', res:'حسب المشروع', fps:'حسب المشروع', bitrate:'CRF 16–18', audio:'320 kbps', container:'MP4 / MOV (ProRes)'}
+];
+
+MAHAN.CUT_TYPES = [
+  {t:'القطع المباشر (Straight cut)', d:'أشهر قطع: مشهد ورا مشهد على طول. سريع وواضح، مناسب للأخبار والشرح.'},
+  {t:'J-Cut', d:'صوت المشهد الجاي بيبدأ قبل صورته. بيجهّز المشاهد للتغيير وبيخلي الانتقال أنعم.'},
+  {t:'L-Cut', d:'صوت المشهد القديم بيكمل بعد ما الصورة اتغيرت. بيحافظ على استمرار الحوار.'},
+  {t:'Match cut', d:'تشابه في الشكل أو الحركة بين مشهدين. أقوى أنواع الانتقال لما يبقى مقصود.'},
+  {t:'Cut on action', d:'اقطع في نص الحركة (فتح باب، رفع إيد) — العين مش بتحس بالقطع.'},
+  {t:'Jump cut', d:'قطع جوه نفس اللقطة لتوفير وقت. مقبول في اليوتيوب، ممنوع تقريبًا في الدراما.'}
+];
+
+MAHAN.EDIT_RULES = [
+  {t:'قاعدة 3 ثواني', d:'أول 3 ثواني بتحدد المشاهد هيكمّل ولا لأ. ابدأ بأقوى صورة أو سؤال، مش بمقدمة.'},
+  {t:'الإيقاع', d:'غيّر طول اللقطات: لقطة طويلة للراحة، لقطات قصيرة للتوتر. الطول الثابت بيوّرّم المشاهد.'},
+  {t:'الصوت أهم من الصورة', d:'مشاهد بتتقبل صورة متوسطة، بس صوت وحش بيقفل الفيديو في ثانية. نضّف الصوت قبل الألوان.'},
+  {t:'قاعدة 180 درجة', d:'خلي الكاميرا في نفس الناحية بين شخصين بيتكلموا، وإلا المشاهد هيتلخبط في اتجاه النظر.'},
+  {t:'نظافة البدء والنهاية', d:'اقطع الهزة والتنفس في أول وآخر كل مقطع. الحواف النضيفة هي اللي بتخلي المونتاج يبان احترافي.'}
+];
+
+MAHAN.SHORTCUTS = {
+  premiere:[
+    ['V','أداة التحديد'],['C','أداة القص (Razor)'],['A','تحديد كل ما بعد النقطة'],
+    ['Q / W','قص بداية/نهاية المقطع للمؤشر'],['Ctrl+K','قص عند المؤشر'],['Ctrl+Shift+K','قص كل المسارات'],
+    ['I / O','نقطة بداية / نهاية'],['Shift+Delete','حذف وإغلاق الفجوة (Ripple Delete)'],
+    ['M','علامة (Marker)'],['Ctrl+M','تصدير'],['Ctrl+Z','تراجع'],['Space','تشغيل/إيقاف']
+  ],
+  capcut:[
+    ['Ctrl+B','تقسيم المقطع'],['Ctrl+Z','تراجع'],['Ctrl+Shift+Z','إعادة'],
+    ['Space','تشغيل/إيقاف'],['Ctrl+E','تصدير'],['Alt+سحب','نسخ المقطع'],
+    ['S','تقسيم سريع (نسخة الكمبيوتر)'],['Ctrl+Scroll','تكبير التايم لاين']
+  ],
+  davinci:[
+    ['B','أداة القص (Blade)'],['A','أداة التحديد'],['Ctrl+B','قص عند المؤشر'],
+    ['Ctrl+Shift+[ / ]','قص بداية/نهاية المقطع'],['F9','Insert'],['F10','Overwrite'],
+    ['Alt+Y','انتقال'],['Ctrl+R','تغيير سرعة المقطع'],['Ctrl+S','حفظ']
+  ]
+};
+
+/* ---------- ٣ بلندر و3D ---------- */
+MAHAN.FURNITURE = [
+  {name:'باب غرفة', v:'80–90 سم عرض، 200–210 سم ارتفاع'},
+  {name:'ممر حركة', v:'90–110 سم'},
+  {name:'ارتفاع السقف المريح', v:'270–300 سم'},
+  {name:'سطح عمل المطبخ', v:'85–90 سم ارتفاع، 60 سم عمق'},
+  {name:'مسافة بين وحدتين مطبخ', v:'100–120 سم'},
+  {name:'طاولة سفرة', v:'75 سم ارتفاع، 60 سم عرض لكل شخص'},
+  {name:'ارتفاع كرسي الجلوس', v:'43–46 سم'},
+  {name:'كنبة', v:'عمق 85–95 سم، ارتفاع الجلوس 40–45 سم'},
+  {name:'سرير فردي', v:'90×190 أو 90×200 سم'},
+  {name:'سرير مزدوج', v:'160×200 سم'},
+  {name:'سرير كينج', v:'180×200 سم'},
+  {name:'مسافة أمام الأدراج', v:'90 سم على الأقل'},
+  {name:'مكتب عمل', v:'عمق 60–70 سم، عرض 120 سم فأكثر'},
+  {name:'ارتفاع التلفزيون', v:'مركز الشاشة على مستوى العين وأنت جالس (100–110 سم)'}
+];
+
+MAHAN.BLENDER_PATH = [
+  {t:'١. الواجهة والتحرك', d:'اختصارات التحريك (G/R/S)، الدوران بالمنظور، والتنقل بالأرقام 1/3/7. يوم واحد كفاية.'},
+  {t:'٢. المودلينج', d:'ابدأ بالـPrimitives والتعديل بـExtrude (E) وBevel (Ctrl+B) وLoop Cut (Ctrl+R). اتمرن على كوباية وترابيزة.'},
+  {t:'٣. الإضاءة والخامات', d:'إضاءة ثلاثية: Key + Fill + Rim، وخامة Principled BSDF. الإضاءة هي 70٪ من شكل الريندر.'},
+  {t:'٤. الكاميرا والريندر', d:'استخدم Cycles للواقعية وEevee للسرعة. عدسة 35–50 مم للغرف، 85 مم للمنتجات.'},
+  {t:'٥. مشروع منزل', d:'ارسم المسقط 2D بمقاسات حقيقية، اطلع الحيطان بـExtrude، حط الأثاث من مكتبات جاهزة، وبعدين الإضاءة النهارية.'},
+  {t:'٦. إعلان منتج', d:'خلفية بسيطة + إضاءة ناعمة + دوران 360 أو لقطة مقربة للملمس. الريندر بجودة 1080×1080 يكفي للسوشيال.'}
+];
+
+MAHAN.AD_RENDER = [
+  'خلفية واحدة بسيطة (رمادي أو بيج) — المنتج هو البطل',
+  'إضاءة ناعمة كبيرة (Softbox) من ناحية، وعاكس من الناحية التانية',
+  'عدسة 85 مم أو 100 مم لتقليل التشويه',
+  'عمق ميدان ضحل (f/2.8–f/4) لعزل المنتج',
+  'ريندر 1080×1080 للسوشيال، و4K لو هيتقص منه',
+  'دايمًا اعمل نسخة واحدة تجريبية قبل الريندر الكامل'
+];
+
+/* ---------- ٤ القانون ---------- */
+MAHAN.LAWS = [
+  {name:'القانون المدني', no:'131 لسنة 1948', field:'المعاملات المدنية والعقود'},
+  {name:'قانون العقوبات', no:'58 لسنة 1937', field:'الجرائم والعقوبات'},
+  {name:'قانون المرافعات المدنية والتجارية', no:'13 لسنة 1968', field:'إجراءات الدعاوى المدنية'},
+  {name:'قانون الإثبات', no:'25 لسنة 1968', field:'الإثبات في المواد المدنية والتجارية'},
+  {name:'قانون الإجراءات الجنائية', no:'150 لسنة 1950', field:'إجراءات التحقيق والمحاكمة الجنائية'},
+  {name:'قانون التجارة', no:'17 لسنة 1999', field:'الأعمال التجارية والتجار'},
+  {name:'قانون الشركات', no:'159 لسنة 1981', field:'تأسيس الشركات وإدارتها'},
+  {name:'قانون العمل', no:'12 لسنة 2003', field:'علاقات العمل والعمال'},
+  {name:'قانون الأحوال الشخصية', no:'25 لسنة 1920 و100 لسنة 1985', field:'الزواج والطلاق والنفقة'},
+  {name:'قانون المحاماة', no:'17 لسنة 1983', field:'مهنة المحاماة وقبولها'},
+  {name:'قانون السلطة القضائية', no:'46 لسنة 1972', field:'تنظيم القضاء وأعضائه'},
+  {name:'الدستور المصري', no:'2014 (معدّل 2019)', field:'الحقوق والحريات وتنظيم السلطات'}
+];
+
+MAHAN.MEMO_TYPES = ['مذكرة دفاع','مذكرة بدفاع المدعي','مذكرة طعن بالنقض','مذكرة استئناف','طلب إحالة للمحكمة المختصة','مذكرة تعقيب'];
+
+MAHAN.CASE_CHECKLIST = [
+  'توكيل رسمي ساري',
+  'صحيفة الدعوى / إعلانها',
+  'محضر الجلسات السابقة',
+  'المستندات الأصلية وصور ضوئية',
+  'قائمة الشهود وبياناتهم',
+  'تقرير الخبير (إن وُجد)',
+  'المراسلات والسندات المالية',
+  'حافظة مستندات مُفهرسة',
+  'حساب الرسوم والمصاريف',
+  'مواعيد الجلسات القادمة في الأجندة'
+];
+
+MAHAN.LEGAL_TERMS = [
+  {t:'الدعوى', d:'الطلب الذي يُرفع إلى المحكمة لحماية حق أو مركز قانوني.'},
+  {t:'الاختصاص', d:'صلاحية المحكمة بنظر النزاع: نوعي (نوع الدعوى) وقيمي (قيمة الدعوى) ومكاني.'},
+  {t:'الدفع الشكلي', d:'دفع بعدم قبول الدعوى لسبب إجرائي، مثل عدم الاختصاص أو البطلان.'},
+  {t:'الدفع الموضوعي', d:'دفع يتعلق بأصل الحق، مثل التقادم أو الوفاء.'},
+  {t:'حجية الشيء المحكوم فيه', d:'الحكم النهائي يمنع إعادة طرح نفس النزاع بين نفس الخصوم.'},
+  {t:'الاستئناف', d:'طعن في حكم ابتدائي أمام محكمة أعلى درجة لإعادة النظر في النزاع.'},
+  {t:'النقض', d:'طعن أمام محكمة النقض لمخالفة القانون أو الخطأ في تطبيقه، وليس لمراجعة الوقائع.'},
+  {t:'حافظة مستندات', d:'مظروف يُودَع بالمحكمة يضم مستندات الخصم مُرقّمة ومُفهرسة.'}
+];
+
+/* ---------- ٥ القرآن والحديث ---------- */
+MAHAN.PROPHET_STORIES = [
+  {name:'آدم عليه السلام', tag:'البداية', refs:[['البقرة',2,30,38],['الأعراف',7,11,27]], lesson:'أول خلق، وسجود الملائكة، وخروج آدم من الجنة، والتوبة التي فتحت باب الرجوع.'},
+  {name:'نوح عليه السلام', tag:'الدعوة الطويلة', refs:[['هود',11,25,48],['نوح',71,1,28]], lesson:'دعوة ألف سنة إلا خمسين عامًا، والسفينة، والفرق بين الإيمان والنسب.'},
+  {name:'هود عليه السلام', tag:'عاد', refs:[['هود',11,50,60],['الأحقاف',46,21,26]], lesson:'قوة بلا شكر تنتهي، والدعوة كانت بالرفق والحجة.'},
+  {name:'صالح عليه السلام', tag:'ثمود', refs:[['هود',11,61,68],['القمر',54,23,31]], lesson:'آية الناقة، وعتو القوم، وعاقبة الاستكبار.'},
+  {name:'إبراهيم عليه السلام', tag:'خليل الرحمن', refs:[['الأنبياء',21,51,70],['الصافات',37,83,113]], lesson:'التوحيد من الصغر، تحطيم الأصنام، النار التي صارت بردًا، والابتلاء بالذبح.'},
+  {name:'يوسف عليه السلام', tag:'الصبر والتمكين', refs:[['يوسف',12,1,101]], lesson:'أحسن القصص: حسد الإخوة، الجب، السجن، ثم التمكين والعفو.'},
+  {name:'أيوب عليه السلام', tag:'الصبر', refs:[['الأنبياء',21,83,84],['ص',38,41,44]], lesson:'مرض ومال ذهبا، وما اشتكى — وجاء الفرج من الله لا من الناس.'},
+  {name:'يونس عليه السلام', tag:'بطن الحوت', refs:[['الصافات',37,139,148],['الأنبياء',21,87,88]], lesson:'دعوة قومه فأعرضوا، فخرج مغاضبًا، والنداء في الظلمات.'},
+  {name:'موسى عليه السلام', tag:'كليم الله', refs:[['طه',20,9,98],['القصص',28,3,46]], lesson:'من اليم إلى فرعون، وأمر الدعوة مع أخيه هارون، وانفلاق البحر.'},
+  {name:'داود وسليمان عليهما السلام', tag:'الملك والحكمة', refs:[['ص',38,17,40],['النمل',27,15,44]], lesson:'ملك ونبوة، وفصل في الخصوم، وعلم من الله، وشكر دائم.'},
+  {name:'عيسى عليه السلام', tag:'المعجزة', refs:[['آل عمران',3,45,59],['مريم',19,16,36]], lesson:'خلق من غير أب، والتكلم في المهد، والرفع إلى السماء.'},
+  {name:'محمد ﷺ', tag:'الخاتم', refs:[['الضحى',93,1,11],['الشرح',94,1,8],['الأحزاب',33,40,40]], lesson:'آخر الأنبياء، وأول الوحي، ورحمة للعالمين.'}
+];
+
+MAHAN.ADHKAR = [
+  {t:'عند الاستيقاظ', d:'الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور.'},
+  {t:'قبل النوم', d:'باسمك اللهم أموت وأحيا.'},
+  {t:'عند الخروج من المنزل', d:'بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله.'},
+  {t:'عند دخول المسجد', d:'اللهم افتح لي أبواب رحمتك.'},
+  {t:'عند الكرب', d:'لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم.'},
+  {t:'الاستغفار', d:'أستغفر الله وأتوب إليه — مئة مرة في اليوم.'}
+];
+
+/* ---------- ٦ الكورة ---------- */
+MAHAN.LEAGUES = [
+  {id:'4829', name:'الدوري المصري الممتاز', short:'مصر'},
+  {id:'4668', name:'دوري روشن السعودي', short:'السعودية'},
+  {id:'4328', name:'الدوري الإنجليزي الممتاز', short:'إنجلترا'},
+  {id:'4335', name:'الدوري الإسباني', short:'إسبانيا'},
+  {id:'4332', name:'الدوري الإيطالي', short:'إيطاليا'},
+  {id:'4331', name:'الدوري الألماني', short:'ألمانيا'},
+  {id:'4334', name:'الدوري الفرنسي', short:'فرنسا'},
+  {id:'4480', name:'دوري أبطال أوروبا', short:'أوروبا'}
+];
+
+/* ---------- ٨ القصص ---------- */
+MAHAN.STORY_PARTS = {
+  hero:['حسن','أمينة','العم سيد','فاطمة','كريم','الجد عبد الله','بسبوسة القطة','سامي','نور'],
+  place:['في القاهرة القديمة','في زحمة المترو','في قرية على النيل','في مكتب صغير','في سوق الخضار','في مغسلة عربية','في حوش العيلة'],
+  problem:['النت قطع قبل ماتش مهم','الغلابة اتسرق منه المحفظة','العربية عطلت في نص الطريق','المدير طلب تقرير قبل الفطار','الجار فتح مسبح على السطح','الميزانية خلصت قبل آخر الأسبوع'],
+  twist:['لكن اللي حصل بعد كده محدش كان متوقعه','وكل حاجة اتقلبت لما الظرف الأخير اتفتح','وبعدين طلع في حاجة في جيب الجاكيت','لكن الطبخة اللي فاتت كانت في التلاجة'],
+  moral:['الصبر بيعمل اللي الفلوس مش بتعمله','الضحك بيحل نص المشاكل','النظام أرخص من إنك تعيد الشغل','اللي بيبدأ صغير بيوصل','النيّة الطيبة بتلف وترجع']
+};
+
+/* ===== sections/home.js ===== */
+/* الرئيسية */
+(function(){
+  const M = window.MAHAN;
+  M.views.home = function(root){
+    const cards = M.SECTIONS.map(s=>`
+      <a class="sec-card ${s.soon?'soon':''}" href="${s.route}">
+        <span class="num">${s.num}</span>
+        <span class="ico">${s.icon}</span>
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
+      </a>`).join('');
+
+    root.innerHTML = `
+      <section class="hero">
+        <span class="eyebrow">موقع واحد · ثمانية أقسام</span>
+        <h1>كل اللي تحتاجه في مكان واحد:<br>أدوات بتشتغل فعلًا ومعرفة موثّقة.</h1>
+        <p>تصميم، مونتاج، بلندر و3D، قانون، قرآن وحديث وقصص الأنبياء، كورة بمواعيدها، وقصص كوميدية وأطفال. كل قسم فيه أدوات تفاعلية تحسب وتولّد وتصدّر، ومعاها شرح مختصر مبني على مصادر.</p>
+        <div class="row">
+          <a class="btn primary" href="#/design">ابدأ من التصميم</a>
+          <a class="btn" href="#/quran">القرآن والحديث</a>
+          <a class="btn" href="#/football">مباريات اليوم</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>٨</b> أقسام</div>
+          <div><b>٢٥+</b> أداة تفاعلية</div>
+          <div><b>٣</b> مصادر بيانات حيّة</div>
+          <div><b>٠</b> تسجيل مطلوب</div>
+        </div>
+      </section>
+
+      <div class="sec-grid">${cards}</div>
+
+      <div class="card" style="margin-top:22px">
+        <div class="card-head">
+          <div>
+            <h3>إزاي الموقع بيشتغل</h3>
+            <p>مبدأ بسيط: كل حاجة تتحسب عندك على الجهاز، ومفيش حاجة تتسجل.</p>
+          </div>
+        </div>
+        <div class="grid three">
+          <div>
+            <h3 class="small">١. أدوات بتعدّل مباشرة</h3>
+            <p class="small muted">أي رقم بتغيّره بيحسب فورًا: مقاسات، نسب، ألوان، زمن، تكلفة ريندر. مفيش زرار «احسب».</p>
+          </div>
+          <div>
+            <h3 class="small">٢. شغلك بيتحفظ عندك</h3>
+            <p class="small muted">خطط القص، ملفات القضايا، والباليتات بتتحفظ في المتصفح على جهازك، وترجع تلاقيها لما تفتح الموقع تاني.</p>
+          </div>
+          <div>
+            <h3 class="small">٣. بيانات حيّة بمصادرها</h3>
+            <p class="small muted">القرآن والتفسير من واجهة AlQuran Cloud، التلاوات من mp3quran، الأحاديث من موسوعة الحديث المترجمة، والكورة من TheSportsDB. المصدر مكتوب تحت كل نتيجة.</p>
+          </div>
+        </div>
+      </div>
+    `;
+  };
+})();
+
+/* ===== sections/design.js ===== */
+/* ١ — التصميم */
+(function(){
+  const M = window.MAHAN;
+
+  /* ---------- color utils ---------- */
+  function hexToRgb(hex){
+    hex=hex.replace('#','');
+    if(hex.length===3) hex=hex.split('').map(c=>c+c).join('');
+    const n=parseInt(hex,16);
+    return {r:(n>>16)&255,g:(n>>8)&255,b:n&255};
+  }
+  function rgbToHex(r,g,b){
+    const f=v=>M.pad(Math.max(0,Math.min(255,Math.round(v))).toString(16));
+    return '#'+f(r)+f(g)+f(b);
+  }
+  function rgbToHsl(r,g,b){
+    r/=255;g/=255;b/=255;
+    const max=Math.max(r,g,b),min=Math.min(r,g,b);
+    let h,s,l=(max+min)/2;
+    if(max===min){h=s=0;}
+    else{
+      const d=max-min;
+      s=l>0.5?d/(2-max-min):d/(max+min);
+      switch(max){
+        case r: h=(g-b)/d+(g<b?6:0); break;
+        case g: h=(b-r)/d+2; break;
+        default: h=(r-g)/d+4;
+      }
+      h*=60;
+    }
+    return {h,s:s*100,l:l*100};
+  }
+  function hslToHex(h,s,l){
+    s/=100;l/=100;
+    const c=(1-Math.abs(2*l-1))*s, x=c*(1-Math.abs((h/60)%2-1)), m=l-c/2;
+    let r=0,g=0,b=0;
+    if(h<60){r=c;g=x;} else if(h<120){r=x;g=c;} else if(h<180){g=c;b=x;}
+    else if(h<240){g=x;b=c;} else if(h<300){r=x;b=c;} else {r=c;b=x;}
+    return rgbToHex((r+m)*255,(g+m)*255,(b+m)*255);
+  }
+  function luminance(hex){
+    const {r,g,b}=hexToRgb(hex);
+    const a=[r,g,b].map(v=>{ v/=255; return v<=0.03928? v/12.92 : Math.pow((v+0.055)/1.055,2.4); });
+    return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2];
+  }
+  function contrast(a,b){
+    const l1=luminance(a), l2=luminance(b);
+    return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
+  }
+  function harmony(baseHex, rule){
+    const {h,s,l}=rgbToHsl(...Object.values(hexToRgb(baseHex)));
+    const set=(arr)=>arr.map(([hh,ss,ll])=>hslToHex((hh+360)%360, Math.max(0,Math.min(100,ss)), Math.max(0,Math.min(100,ll))));
+    switch(rule){
+      case 'comp': return set([[h,s,l],[(h+180)%360,s,l],[h,Math.max(8,s-35),Math.min(95,l+18)],[h,Math.min(100,s+10),Math.max(8,l-22)],[(h+180)%360,Math.max(8,s-20),Math.min(92,l+25)]]);
+      case 'analog': return set([[h,s,l],[h-30,s,l],[h+30,s,l],[h-15,s,Math.min(95,l+15)],[h+15,s,Math.max(10,l-15)]]);
+      case 'triad': return set([[h,s,l],[(h+120)%360,s,l],[(h+240)%360,s,l],[h,Math.max(10,s-30),Math.min(94,l+20)],[(h+120)%360,Math.max(10,s-30),Math.max(10,l-20)]]);
+      case 'tetrad': return set([[h,s,l],[(h+90)%360,s,l],[(h+180)%360,s,l],[(h+270)%360,s,l],[h,Math.max(10,s-25),Math.min(95,l+22)]]);
+      case 'mono': return set([[h,s,l],[h,s,Math.min(96,l+22)],[h,s,Math.max(8,l-22)],[h,Math.max(6,s-30),Math.min(94,l+38)],[h,Math.min(100,s+5),Math.max(12,l-38)]]);
+    }
+    return [baseHex];
+  }
+  const RULE_NAMES={comp:'متكاملة (Complementary)',analog:'متجاورة (Analogous)',triad:'ثلاثية (Triadic)',tetrad:'رباعية (Tetradic)',mono:'لون واحد (Monochromatic)'};
+
+  M.views.design = function(root){
+    root.innerHTML = `
+      <div class="section-head">
+        <span class="eyebrow">القسم ٠١</span>
+        <h1>التصميم</h1>
+        <p>كل اللي بيحتاجه التصميم قبل ما تفتح البرنامج: المقاسات الصح، النسب، التكوين، والألوان — بحاسبات بتطلع النتيجة على طول.</p>
+      </div>
+
+      <div class="grid two">
+        <!-- golden ratio -->
+        <div class="card">
+          <div class="card-head"><div><h3>حاسبة النسبة الذهبية</h3><p>1.618 — أكبر رقم في التصميم بعد الصفر.</p></div><span class="badge">φ 1.618</span></div>
+          <div class="field-row">
+            <div class="field"><label>العرض (px)</label><input type="number" id="grW" value="1080" min="1"></div>
+            <div class="field"><label>الارتفاع (px)</label><input type="number" id="grH" value="668" min="1"></div>
+          </div>
+          <div class="row" style="margin-bottom:10px">
+            <button class="btn sm" data-gr="w">العرض ← الارتفاع</button>
+            <button class="btn sm" data-gr="h">الارتفاع ← العرض</button>
+          </div>
+          <div id="grOut" class="note"></div>
+          <div id="grViz" style="margin-top:12px"></div>
+        </div>
+
+        <!-- sizes -->
+        <div class="card">
+          <div class="card-head"><div><h3>مقاسات جاهزة</h3><p>دوس على المقاس ينسخ.</p></div></div>
+          <div class="tabs" id="sizeTabs"></div>
+          <div class="table-wrap"><table id="sizeTable"><thead><tr><th>الاستخدام</th><th class="num">بكسل</th><th>ملاحظة</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-head"><div><h3>مولّد باليتة ألوان</h3><p>اختر لون البداية والقاعدة، وهات 5 ألوان متناسقة مع نسب 60/30/10 جاهزة.</p></div></div>
+        <div class="field-row">
+          <div class="field"><label>لون البداية</label><input type="color" id="palBase" value="#d4af37" style="max-width:180px"></div>
+          <div class="field"><label>القاعدة</label><select id="palRule">
+            <option value="comp">متكاملة</option><option value="analog">متجاورة</option>
+            <option value="triad">ثلاثية</option><option value="tetrad">رباعية</option><option value="mono">لون واحد</option>
+          </select></div>
+        </div>
+        <div class="swatches" id="palSwatches"></div>
+        <div class="ratio-bar" id="palBar"></div>
+        <div class="small muted">النسبة 60٪ لون الخلفية الأساسي، 30٪ لون ثانوي للأسطح، 10٪ لون التمييز للأزرار والأرقام المهمة.</div>
+      </div>
+
+      <div class="grid two" style="margin-top:16px">
+        <!-- composition -->
+        <div class="card">
+          <div class="card-head"><div><h3>شبكة التكوين</h3><p>ارفع صورة وشوف عليها خطوط الأثلاث واللولب الذهبي قبل ما تقص.</p></div></div>
+          <div class="field"><label>صورة من جهازك (مش بتترفع لأي سيرفر)</label><input type="file" id="compFile" accept="image/*"></div>
+          <div class="overlay-list" id="compToggles">
+            <label class="check"><input type="checkbox" data-ov="thirds" checked> الأثلاث</label>
+            <label class="check"><input type="checkbox" data-ov="golden"> اللولب الذهبي</label>
+            <label class="check"><input type="checkbox" data-ov="diag"> الأقطار</label>
+            <label class="check"><input type="checkbox" data-ov="center"> المحور</label>
+          </div>
+          <div class="canvas-box" id="compBox"><span class="small muted" style="padding:26px">ارفع صورة عشان تظهر الشبكة</span></div>
+          <div class="row" style="margin-top:10px"><button class="btn sm" id="compSave" disabled>تنزيل الصورة بالشبكة</button></div>
+        </div>
+
+        <!-- type scale -->
+        <div class="card">
+          <div class="card-head"><div><h3>سلم الخطوط</h3><p>نظام مقاسات مبني على نسبة واحدة بدل أرقام عشوائية.</p></div></div>
+          <div class="field-row">
+            <div class="field"><label>مقاس الأساس (px)</label><input type="number" id="tsBase" value="16" min="8" max="40"></div>
+            <div class="field"><label>النسبة</label><select id="tsRatio">
+              <option value="1.125">1.125 — هادية</option>
+              <option value="1.2" selected>1.2 — متوازنة</option>
+              <option value="1.25">1.25 — واضحة</option>
+              <option value="1.333">1.333 — قوية</option>
+              <option value="1.618">1.618 — ذهبية</option>
+            </select></div>
+          </div>
+          <div id="tsOut" class="stack" style="gap:6px"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-head"><div><h3>قواعد التكوين في سطور</h3><p>ستة قواعد بتحل 80٪ من مشاكل التصميم.</p></div></div>
+        <div class="grid three">
+          ${M.DESIGN_RULES.map(r=>`<div><h3 class="small"><span style="color:var(--gold)">${r.icon}</span> ${r.t}</h3><p class="small muted">${r.d}</p></div>`).join('')}
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-head"><div><h3>أدوات مجانية تبدأ بيها</h3><p>كلها بتشتغل على ويندوز والموبايل.</p></div></div>
+        <div class="grid auto">
+          ${M.DESIGN_TOOLS.map(t=>`<div class="card flat"><h3 class="small">${t.name} ${t.free?'<span class="badge teal">مجاني</span>':''}</h3><p class="small muted" style="margin:0">${t.use}</p></div>`).join('')}
+        </div>
+      </div>
+    `;
+
+    /* ---- golden ratio ---- */
+    const grW=root.querySelector('#grW'), grH=root.querySelector('#grH');
+    function grUpdate(){
+      const w=+grW.value||0, h=+grH.value||0;
+      const r = (w&&h)? (w/h) : 0;
+      root.querySelector('#grOut').innerHTML = r
+        ? `النسبة الحالية <b>${r.toFixed(3)}</b> — ${Math.abs(r-1.618)<0.02?'قريبة جدًا من الذهبية ✔':'الذهبية 1.618، الفرق '+Math.abs(r-1.618).toFixed(3)}<br>تقسيم ذهبي للعرض: <b>${Math.round(w*0.382)}</b> + <b>${Math.round(w*0.618)}</b> px`
+        : 'اكتب عرض وارتفاع.';
+      const viz=root.querySelector('#grViz');
+      if(!w||!h){ viz.innerHTML=''; return; }
+      const W=320, H=Math.max(90, Math.round(W*h/w));
+      const a=Math.round(W*0.618);
+      viz.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="border:1px solid var(--line-strong);border-radius:10px;background:var(--bg-2)">
+        <rect x="0" y="0" width="${a}" height="${H}" fill="rgba(212,175,55,.22)"/>
+        <rect x="${a}" y="0" width="${W-a}" height="${H}" fill="rgba(57,194,176,.16)"/>
+        <line x1="${a}" y1="0" x2="${a}" y2="${H}" stroke="var(--gold)" stroke-width="1.5"/>
+        <text x="${a/2}" y="${H/2}" fill="currentColor" font-size="12" text-anchor="middle" opacity=".8">62%</text>
+        <text x="${a+(W-a)/2}" y="${H/2}" fill="currentColor" font-size="12" text-anchor="middle" opacity=".8">38%</text>
+      </svg>`;
+    }
+    grW.addEventListener('input', grUpdate); grH.addEventListener('input', grUpdate);
+    root.querySelectorAll('[data-gr]').forEach(b=>b.addEventListener('click', ()=>{
+      if(b.dataset.gr==='w'){ grH.value=Math.round((+grW.value||0)/1.618); }
+      else { grW.value=Math.round((+grH.value||0)*1.618); }
+      grUpdate();
+    }));
+    grUpdate();
+
+    /* ---- sizes ---- */
+    const sizeTabs=root.querySelector('#sizeTabs'), sizeBody=root.querySelector('#sizeTable tbody');
+    function renderSizes(group){
+      const g=M.SIZES.find(x=>x.group===group);
+      sizeBody.innerHTML=g.items.map(i=>`
+        <tr>
+          <td>${i.name}</td>
+          <td class="num"><button class="btn sm ghost" data-copy="${i.w}×${i.h}">${i.w}×${i.h}</button></td>
+          <td class="small muted">${i.note||''}</td>
+        </tr>`).join('');
+    }
+    sizeTabs.innerHTML=M.SIZES.map((g,i)=>`<button class="tab ${i===0?'active':''}" data-group="${g.group}">${g.group}</button>`).join('');
+    sizeTabs.addEventListener('click', e=>{
+      const b=e.target.closest('.tab'); if(!b) return;
+      sizeTabs.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      b.classList.add('active'); renderSizes(b.dataset.group);
+    });
+    renderSizes(M.SIZES[0].group);
+
+    /* ---- palette ---- */
+    const palBase=root.querySelector('#palBase'), palRule=root.querySelector('#palRule');
+    const swWrap=root.querySelector('#palSwatches'), palBar=root.querySelector('#palBar');
+    function renderPal(){
+      const base=palBase.value;
+      const colors=harmony(base, palRule.value);
+      swWrap.innerHTML=colors.map((c,i)=>{
+        const cw=contrast(c,'#ffffff'), cb=contrast(c,'#000000');
+        return `<div class="swatch" data-copy="${c}">
+          <div class="fill" style="background:${c}"></div>
+          <div class="meta" style="flex-direction:column;align-items:flex-start;gap:1px"><b>${c.toUpperCase()}</b><span class="tiny" style="color:var(--muted)" title="التباين مع الأبيض / الأسود">تباين ${cw.toFixed(1)} / ${cb.toFixed(1)}</span></div>
+        </div>`;
+      }).join('');
+      const order=[0,2,1];
+      const labels=['60٪ خلفية','30٪ سطح','10٪ تمييز'];
+      palBar.innerHTML=[0,1,2].map((k,i)=>{
+        const c=colors[order[k]];
+        const flex=[60,30,10][k];
+        return `<span style="flex:${flex};background:${c};color:${luminance(c)>0.45?'#0b1220':'#fff'}">${labels[k]}</span>`;
+      }).join('');
+    }
+    palBase.addEventListener('input', renderPal);
+    palRule.addEventListener('change', renderPal);
+    renderPal();
+
+    /* ---- composition overlay ---- */
+    const fileInput=root.querySelector('#compFile'), box=root.querySelector('#compBox'), saveBtn=root.querySelector('#compSave');
+    let img=null;
+    function drawComp(){
+      if(!img) return;
+      const maxW=620;
+      const scale=Math.min(1, maxW/img.naturalWidth);
+      const w=Math.round(img.naturalWidth*scale), h=Math.round(img.naturalHeight*scale);
+      let cv=box.querySelector('canvas');
+      if(!cv){ cv=document.createElement('canvas'); box.innerHTML=''; box.appendChild(cv); }
+      cv.width=w; cv.height=h;
+      const ctx=cv.getContext('2d');
+      ctx.drawImage(img,0,0,w,h);
+      const on={};
+      root.querySelectorAll('[data-ov]').forEach(c=>on[c.dataset.ov]=c.checked);
+      ctx.lineWidth=1.4;
+      if(on.thirds){
+        ctx.strokeStyle='rgba(255,255,255,.85)';
+        for(let i=1;i<3;i++){
+          ctx.beginPath(); ctx.moveTo(w*i/3,0); ctx.lineTo(w*i/3,h); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0,h*i/3); ctx.lineTo(w,h*i/3); ctx.stroke();
+        }
+        ctx.fillStyle='rgba(212,175,55,.95)';
+        for(let i=1;i<3;i++) for(let j=1;j<3;j++){
+          ctx.beginPath(); ctx.arc(w*i/3,h*j/3,3.5,0,Math.PI*2); ctx.fill();
+        }
+      }
+      if(on.golden){
+        ctx.strokeStyle='rgba(57,194,176,.95)';
+        let x=0,y=0,ww=w,hh=h;
+        for(let i=0;i<8;i++){
+          ctx.strokeRect(x,y,ww,hh);
+          if(ww>hh){ const cut=ww*0.618; x+=cut; ww-=cut; }
+          else { const cut=hh*0.618; y+=cut; hh-=cut; }
+          if(ww<6||hh<6) break;
+        }
+      }
+      if(on.diag){
+        ctx.strokeStyle='rgba(255,255,255,.55)';
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(w,h); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w,0); ctx.lineTo(0,h); ctx.stroke();
+      }
+      if(on.center){
+        ctx.strokeStyle='rgba(239,100,97,.9)';
+        ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0,h/2); ctx.lineTo(w,h/2); ctx.stroke();
+      }
+      saveBtn.disabled=false;
+    }
+    fileInput.addEventListener('change', e=>{
+      const f=e.target.files[0]; if(!f) return;
+      const url=URL.createObjectURL(f);
+      img=new Image();
+      img.onload=()=>{ drawComp(); URL.revokeObjectURL(url); };
+      img.src=url;
+    });
+    root.querySelectorAll('[data-ov]').forEach(c=>c.addEventListener('change', drawComp));
+    saveBtn.addEventListener('click', ()=>{
+      const cv=box.querySelector('canvas'); if(!cv) return;
+      const a=document.createElement('a');
+      a.href=cv.toDataURL('image/jpeg',0.92);
+      a.download='composition-grid.jpg';
+      a.click();
+    });
+
+    /* ---- type scale ---- */
+    const tsBase=root.querySelector('#tsBase'), tsRatio=root.querySelector('#tsRatio'), tsOut=root.querySelector('#tsOut');
+    function renderTs(){
+      const base=+tsBase.value||16, r=+tsRatio.value;
+      const steps=[-2,-1,0,1,2,3,4];
+      const names=['صغير جدًا','صغير','نص عادي','عنوان صغير','عنوان','عنوان كبير','عنوان رئيسي'];
+      tsOut.innerHTML=steps.map((s,i)=>{
+        const size=Math.round(base*Math.pow(r,s)*10)/10;
+        return `<div class="spread" style="border-bottom:1px dashed var(--line);padding-bottom:6px">
+          <span style="font-size:${Math.min(size,46)}px;line-height:1.4">${names[i]}</span>
+          <span class="small muted" style="font-family:ui-monospace,monospace">${size}px</span>
+        </div>`;
+      }).join('');
+    }
+    tsBase.addEventListener('input', renderTs); tsRatio.addEventListener('change', renderTs);
+    renderTs();
+  };
+})();
+
+/* ===== sections/edit.js ===== */
+/* ٢ — المونتاج */
+(function(){
+  const M = window.MAHAN;
+
+  M.views.edit = function(root){
+    root.innerHTML = `
+      <div class="section-head">
+        <span class="eyebrow">القسم ٠٢</span>
+        <h1>المونتاج</h1>
+        <p>القص والتقطيع من غير تخمين: حواسب للزمن وحجم التصدير، خطة قص بتتحفظ، واختصارات البرامج الثلاثة الكبيرة.</p>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <div class="card-head"><div><h3>حاسبة التايم كود</h3><p>حوّل بين التايم كود والثواني والإطارات.</p></div></div>
+          <div class="field-row">
+            <div class="field"><label>التايم كود (س:د:ث:إطار)</label><input type="text" id="tcIn" value="00:01:23:12" placeholder="00:00:00:00" dir="ltr"></div>
+            <div class="field"><label>معدل الإطارات</label><select id="tcFps">
+              <option>24</option><option selected>25</option><option>30</option><option>50</option><option>60</option>
+            </select></div>
+          </div>
+          <div id="tcOut" class="kv"></div>
+          <div class="divider"></div>
+          <label>جمع/طرح مدة (ثانية)</label>
+          <div class="field-row">
+            <div class="field"><input type="number" id="tcAdd" value="0" step="0.5"></div>
+            <div class="field"><button class="btn" id="tcAddBtn">+</button></div>
+            <div class="field"><button class="btn" id="tcSubBtn">−</button></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h3>حجم الملف قبل التصدير</h3><p>اعرف الحجم قبل ما تستنى ريندر ساعة.</p></div></div>
+          <div class="field-row">
+            <div class="field"><label>البِت ريت (Mbps)</label><input type="number" id="szBr" value="8" min="0.2" step="0.5"></div>
+            <div class="field"><label>المدة (دقيقة)</label><input type="number" id="szMin" value="10" min="0" step="0.5"></div>
+            <div class="field"><label>الصوت (kbps)</label><input type="number" id="szAu" value="192" min="0" step="16"></div>
+          </div>
+          <div id="szOut" class="note"></div>
+          <div class="divider"></div>
+          <label>اقتراح بِت ريت حسب الدقة</label>
+          <div class="field-row">
+            <div class="field"><select id="brRes">
+              <option value="4">720p</option><option value="8" selected>1080p</option>
+              <option value="16">1440p</option><option value="40">4K</option>
+            </select></div>
+            <div class="field"><select id="brFps"><option value="1">30 إطار</option><option value="1.5">60 إطار</option></select></div>
+          </div>
+          <div id="brOut" class="small muted"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-head">
+          <div><h3>خطة القص</h3><p>اكتب مشاهدك بمدتها، وشوف المدة النهائية قبل ما تبدأ. بتتحفظ على جهازك.</p></div>
+          <div class="row"><button class="btn sm" id="cpAdd">+ مشهد</button><button class="btn sm ghost" id="cpExport">تصدير نص</button><button class="btn sm danger" id="cpClear">مسح</button></div>
+        </div>
+        <div class="table-wrap"><table id="cpTable">
+          <thead><tr><th>#</th><th>المشهد</th><th class="num">المدة (ث)</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <div class="spread" style="margin-top:12px">
+          <div class="small muted" id="cpStats"></div>
+          <div class="small" id="cpTotal" style="font-weight:800"></div>
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:16px">
+        <div class="card">
+          <div class="card-head"><div><h3>إعدادات تصدير جاهزة</h3><p>الأرقام اللي بتشتغل فعلًا على المنصات.</p></div></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>الاستخدام</th><th class="num">الدقة</th><th class="num">FPS</th><th class="num">البِت ريت</th></tr></thead>
+            <tbody>${M.EXPORT_PRESETS.map(p=>`<tr><td>${p.name}</td><td class="num">${p.res}</td><td class="num">${p.fps}</td><td class="num">${p.bitrate}</td></tr>`).join('')}</tbody>
+          </table></div>
+          <div class="small muted" style="margin-top:10px">الحاوية دايمًا MP4/H.264 ما لم تحتاج شفافية (ساعتها MOV/ProRes).</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h3>اختصارات البرامج</h3><p>اكتب اسم الوظيفة وهتلاقي الاختصار.</p></div></div>
+          <div class="tabs" id="scTabs">
+            <button class="tab active" data-sc="premiere">Premiere</button>
+            <button class="tab" data-sc="capcut">CapCut</button>
+            <button class="tab" data-sc="davinci">DaVinci</button>
+          </div>
+          <div class="field"><input type="text" id="scSearch" placeholder="ابحث… مثلاً: قص"></div>
+          <div class="table-wrap"><table><thead><tr><th class="num">الاختصار</th><th>الوظيفة</th></tr></thead><tbody id="scBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:16px">
+        <div class="card">
+          <div class="card-head"><div><h3>أنواع القطع</h3><p>كل قطع وليه بتستخدمه.</p></div></div>
+          <div class="stack" style="gap:10px">
+            ${M.CUT_TYPES.map(c=>`<div><h3 class="small">${c.t}</h3><p class="small muted" style="margin:0">${c.d}</p></div>`).join('')}
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>قواعد بتفرق فعلًا</h3><p>خمس قواعد بتحوّل المونتاج من «مقبول» لـ«احترافي».</p></div></div>
+          <div class="stack" style="gap:10px">
+            ${M.EDIT_RULES.map(c=>`<div><h3 class="small">${c.t}</h3><p class="small muted" style="margin:0">${c.d}</p></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    /* ---- timecode ---- */
+    const tcIn=root.querySelector('#tcIn'), tcFps=root.querySelector('#tcFps'), tcOut=root.querySelector('#tcOut');
+    function parseTc(str, fps){
+      const parts=(str.trim().replace(/[;.]/g,':').split(':').map(x=>+x||0));
+      while(parts.length<4) parts.unshift(0);
+      const [h,m,s,f]=parts.slice(-4);
+      return ((h*3600)+(m*60)+s)*fps + f;
+    }
+    function toTc(frames, fps){
+      const totalSec=Math.floor(frames/fps);
+      const f=frames%fps;
+      const h=Math.floor(totalSec/3600), m=Math.floor((totalSec%3600)/60), s=totalSec%60;
+      return `${M.pad(h)}:${M.pad(m)}:${M.pad(s)}:${M.pad(f)}`;
+    }
+    function tcUpdate(){
+      const fps=+tcFps.value;
+      const frames=parseTc(tcIn.value, fps);
+      const secs=frames/fps;
+      tcOut.innerHTML=`
+        <dt>إجمالي الإطارات</dt><dd>${M.num(frames)}</dd>
+        <dt>إجمالي الثواني</dt><dd>${secs.toFixed(2)} ث</dd>
+        <dt>الدقائق</dt><dd>${(secs/60).toFixed(2)} دقيقة</dd>
+        <dt>تايم كود 30</dt><dd dir="ltr">${toTc(Math.round(secs*30),30)}</dd>`;
+      tcIn.dataset.frames=frames; tcIn.dataset.fps=fps;
+    }
+    tcIn.addEventListener('input', tcUpdate); tcFps.addEventListener('change', tcUpdate); tcUpdate();
+    function shiftTc(deltaSec){
+      const fps=+tcFps.value, frames=parseTc(tcIn.value,fps);
+      const nf=Math.max(0, Math.round(frames+deltaSec*fps));
+      tcIn.value=toTc(nf,fps); tcUpdate();
+    }
+    root.querySelector('#tcAddBtn').addEventListener('click', ()=>shiftTc(+root.querySelector('#tcAdd').value||0));
+    root.querySelector('#tcSubBtn').addEventListener('click', ()=>shiftTc(-(+root.querySelector('#tcAdd').value||0)));
+
+    /* ---- size ---- */
+    const szBr=root.querySelector('#szBr'), szMin=root.querySelector('#szMin'), szAu=root.querySelector('#szAu'), szOut=root.querySelector('#szOut');
+    function szUpdate(){
+      const br=+szBr.value||0, min=+szMin.value||0, au=+szAu.value||0;
+      const mb=(br*min*60)/8 + (au*min*60)/8/1000;
+      szOut.innerHTML=`الحجم التقديري: <b>${mb.toFixed(1)} ميجا</b> — الفيديو ${((br*min*60)/8).toFixed(1)} ميجا + الصوت ${((au*min*60)/8/1000).toFixed(1)} ميجا.<br>
+      <span class="small">ملاحظة: واتساب بيرفض فوق ~16 ميجا في الإرسال العادي، فقلّل البِت ريت أو قسّم الملف.</span>`;
+    }
+    [szBr,szMin,szAu].forEach(i=>i.addEventListener('input', szUpdate)); szUpdate();
+
+    const brRes=root.querySelector('#brRes'), brFps=root.querySelector('#brFps'), brOut=root.querySelector('#brOut');
+    function brUpdate(){
+      const base=+brRes.value, mult=+brFps.value;
+      brOut.innerHTML=`البِت ريت المقترح: <b style="color:var(--gold)">${(base*mult).toFixed(1)} Mbps</b> — ده رقم كفاية للجودة العالية من غير ما الملف يتضخم.`;
+    }
+    brRes.addEventListener('change', brUpdate); brFps.addEventListener('change', brUpdate); brUpdate();
+
+    /* ---- cut plan ---- */
+    const tbody=root.querySelector('#cpTable tbody'), stats=root.querySelector('#cpStats'), totalEl=root.querySelector('#cpTotal');
+    let plan=M.store.get('cutplan', [{name:'افتتاحية', dur:5},{name:'مشهد ١', dur:12},{name:'خاتمة', dur:6}]);
+    function savePlan(){ M.store.set('cutplan', plan); }
+    function renderPlan(){
+      tbody.innerHTML=plan.map((s,i)=>`
+        <tr>
+          <td class="num">${i+1}</td>
+          <td><input type="text" value="${M.esc(s.name)}" data-i="${i}" data-k="name" style="padding:6px 8px"></td>
+          <td class="num"><input type="number" value="${s.dur}" min="0" step="0.5" data-i="${i}" data-k="dur" style="padding:6px 8px;width:96px;text-align:center"></td>
+          <td><button class="btn sm danger" data-del="${i}">حذف</button></td>
+        </tr>`).join('');
+      const total=plan.reduce((a,b)=>a+(+b.dur||0),0);
+      const longest=plan.reduce((a,b)=>(+b.dur||0)>(+a.dur||0)?b:a, plan[0]||{name:'—',dur:0});
+      stats.innerHTML=`عدد المشاهد: <b>${plan.length}</b> · أطول مشهد: <b>${M.esc(longest.name)}</b> (${longest.dur} ث) · متوسط المشهد: <b>${(total/(plan.length||1)).toFixed(1)}</b> ث`;
+      totalEl.innerHTML=`المدة النهائية: ${Math.floor(total/60)}:${M.pad(Math.round(total%60))} (${total.toFixed(1)} ثانية)`;
+    }
+    tbody.addEventListener('input', e=>{
+      const i=e.target.dataset.i, k=e.target.dataset.k;
+      if(i==null) return;
+      plan[i][k] = k==='dur' ? (+e.target.value||0) : e.target.value;
+      savePlan();
+      const total=plan.reduce((a,b)=>a+(+b.dur||0),0);
+      totalEl.innerHTML=`المدة النهائية: ${Math.floor(total/60)}:${M.pad(Math.round(total%60))} (${total.toFixed(1)} ثانية)`;
+      stats.innerHTML=`عدد المشاهد: <b>${plan.length}</b> · متوسط المشهد: <b>${(total/(plan.length||1)).toFixed(1)}</b> ث`;
+    });
+    tbody.addEventListener('click', e=>{
+      const b=e.target.closest('[data-del]'); if(!b) return;
+      plan.splice(+b.dataset.del,1); savePlan(); renderPlan();
+    });
+    root.querySelector('#cpAdd').addEventListener('click', ()=>{ plan.push({name:'مشهد جديد', dur:5}); savePlan(); renderPlan(); });
+    root.querySelector('#cpClear').addEventListener('click', ()=>{ plan=[]; savePlan(); renderPlan(); });
+    root.querySelector('#cpExport').addEventListener('click', ()=>{
+      const total=plan.reduce((a,b)=>a+(+b.dur||0),0);
+      const txt='خطة القص\n'+plan.map((s,i)=>`${i+1}. ${s.name} — ${s.dur} ث`).join('\n')+`\n\nالإجمالي: ${total.toFixed(1)} ثانية`;
+      M.copy(txt);
+    });
+    renderPlan();
+
+    /* ---- shortcuts ---- */
+    const scBody=root.querySelector('#scBody'), scSearch=root.querySelector('#scSearch'), scTabs=root.querySelector('#scTabs');
+    let scSet='premiere';
+    function renderSc(){
+      const q=(scSearch.value||'').trim();
+      const list=M.SHORTCUTS[scSet].filter(r=>!q || r[0].toLowerCase().includes(q.toLowerCase()) || r[1].includes(q));
+      scBody.innerHTML = list.length ? list.map(r=>`<tr><td class="num"><b>${M.esc(r[0])}</b></td><td>${M.esc(r[1])}</td></tr>`).join('')
+        : '<tr><td colspan="2" class="small muted">مفيش اختصار بالاسم ده.</td></tr>';
+    }
+    scTabs.addEventListener('click', e=>{
+      const b=e.target.closest('.tab'); if(!b) return;
+      scTabs.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      b.classList.add('active'); scSet=b.dataset.sc; renderSc();
+    });
+    scSearch.addEventListener('input', renderSc);
+    renderSc();
+  };
+})();
+
+/* ===== sections/three.js ===== */
+/* ٣ — بلندر و3D */
+(function(){
+  const M = window.MAHAN;
+
+  M.views.three = function(root){
+    root.innerHTML = `
+      <div class="section-head">
+        <span class="eyebrow">القسم ٠٣</span>
+        <h1>بلندر و3D</h1>
+        <p>من أول تحريك في البلندر لحد إعلان منتج جاهز: مسار مرتب، مقاسات تنظيم المنازل، وقواعد الديكور.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div><h3>حاسبة الغرفة</h3><p>المساحة، الدهان، السيراميك، والتكييف — قبل ما تشتري أي حاجة.</p></div></div>
+        <div class="field-row">
+          <div class="field"><label>الطول (م)</label><input type="number" id="rmL" value="5" min="1" step="0.1"></div>
+          <div class="field"><label>العرض (م)</label><input type="number" id="rmW" value="4" min="1" step="0.1"></div>
+          <div class="field"><label>الارتفاع (م)</label><input type="number" id="rmH" value="2.8" min="2" step="0.1"></div>
+          <div class="field"><label>عدد الأوجه للدهان</label><select id="rmWalls"><option value="4">4 حيطان + سقف</option><option value="5">4 حيطان + سقف + أرضية</option></select></div>
+        </div>
+        <div class="grid three" id="rmOut" style="gap:12px"></div>
+        <div class="small muted" style="margin-top:10px">الحسابات تقريبية: الدهان على أساس تغطية 11 م²/لتر للوجه الواحد، والسيراميك بزيادة هدر 10٪، والتكييف 650 BTU لكل م² (راجع فني التكييف قبل الشراء).</div>
+      </div>
+
+      <div class="grid two" style="margin-top:16px">
+        <div class="card">
+          <div class="card-head"><div><h3>مسار تعلّم البلندر</h3><p>ستة مراحل بالترتيب، كل واحدة ليها مخرج تشوفه بعينك.</p></div></div>
+          <div class="stack" style="gap:10px">
+            ${M.BLENDER_PATH.map(s=>`<div><h3 class="small">${s.t}</h3><p class="small muted" style="margin:0">${s.d}</p></div>`).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h3>مقاسات التنظيم والديكور</h3><p>أرقام المتاحف والمعمار الداخلي اللي بتخلي الغرفة «مريحة».</p></div></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>العنصر</th><th>المقاس المعتاد</th></tr></thead>
+            <tbody>${M.FURNITURE.map(f=>`<tr><td>${f.name}</td><td class="small muted">${f.v}</td></tr>`).join('')}</tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:16px">
+        <div class="card">
+          <div class="card-head"><div><h3>إعلان منتج في البلندر</h3><p>قائمة تشغيل جاهزة قبل الريندر.</p></div></div>
+          <div class="stack" style="gap:8px">
+            ${M.AD_RENDER.map((x,i)=>`<div class="row" style="gap:8px"><span class="badge">${i+1}</span><span class="small">${x}</span></div>`).join('')}
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>مبادئ الديكور الداخلي</h3><p>خمس قواعد بتخلي أي غرفة تبان غالية.</p></div></div>
+          <div class="stack" style="gap:10px">
+            <div><h3 class="small">وحدة الألوان</h3><p class="small muted" style="margin:0">٣ درجات بحد أقصى في الغرفة، وواحدة منهم محايدة (بيج/رمادي/أوف وايت).</p></div>
+            <div><h3 class="small">نقطة تركيز واحدة</h3><p class="small muted" style="margin:0">كل غرفة لها عنصر واحد بيشد العين: كنبة، لوحة، أو نافذة. الباقي يسند.</p></div>
+            <div><h3 class="small">الإضاءة ثلاث طبقات</h3><p class="small muted" style="margin:0">إضاءة عامة + إضاءة مهام (قراءة/مطبخ) + إضاءة مزاج (أباجورة).</p></div>
+            <div><h3 class="small">الفراغ حول الأثاث</h3><p class="small muted" style="margin:0">سيب 90 سم حركة على الأقل، و٦٠ سم بين الكنبة والترابيزة.</p></div>
+            <div><h3 class="small">النسب الرأسية</h3><p class="small muted" style="margin:0">ستارة من السقف للأرض بتطوّل الغرفة، وستارة قصيرة بتقصّرها.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-head"><div><h3>اختصارات البلندر الأساسية</h3><p>دول لوحدهم بيوفروا ساعات.</p></div></div>
+        <div class="grid two">
+          <div class="table-wrap"><table><thead><tr><th class="num">الاختصار</th><th>الوظيفة</th></tr></thead><tbody>
+            <tr><td class="num"><b>G</b></td><td>تحريك</td></tr>
+            <tr><td class="num"><b>R</b></td><td>دوران</td></tr>
+            <tr><td class="num"><b>S</b></td><td>تكبير/تصغير</td></tr>
+            <tr><td class="num"><b>E</b></td><td>سحب وجه (Extrude)</td></tr>
+            <tr><td class="num"><b>Ctrl+B</b></td><td>تدوير الحواف (Bevel)</td></tr>
+            <tr><td class="num"><b>Ctrl+R</b></td><td>حلقة قطع (Loop Cut)</td></tr>
+            <tr><td class="num"><b>Shift+D</b></td><td>تكرار</td></tr>
+          </tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th class="num">الاختصار</th><th>الوظيفة</th></tr></thead><tbody>
+            <tr><td class="num"><b>Tab</b></td><td>تحرير الموديل / الخروج منه</td></tr>
+            <tr><td class="num"><b>1 / 3 / 7</b></td><td>منظور أمامي / جانبي / علوي</td></tr>
+            <tr><td class="num"><b>Z</b></td><td>قائمة العرض (Wireframe / Rendered)</td></tr>
+            <tr><td class="num"><b>F12</b></td><td>ريندر</td></tr>
+            <tr><td class="num"><b>Ctrl+Z</b></td><td>تراجع</td></tr>
+            <tr><td class="num"><b>Alt+Click</b></td><td>تحديد حلقة كاملة</td></tr>
+            <tr><td class="num"><b>Shift+C</b></td><td>رجوع الكاميرا ومنظور</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    `;
+
+    const L=root.querySelector('#rmL'), W=root.querySelector('#rmW'), H=root.querySelector('#rmH'), walls=root.querySelector('#rmWalls'), out=root.querySelector('#rmOut');
+    function calc(){
+      const l=+L.value||0, w=+W.value||0, h=+H.value||0;
+      const area=l*w, per=2*(l+w), wallArea=per*h;
+      const paintArea = walls.value==='5' ? wallArea+area : wallArea;
+      const liters = paintArea/11;
+      const tileArea = area*1.1;
+      const btu = Math.round(area*650);
+      const tons=(btu/12000).toFixed(1);
+      out.innerHTML=`
+        <div class="card flat"><h3 class="small">المساحة</h3><p style="font-size:22px;font-weight:800;margin:0">${area.toFixed(1)} م²</p><p class="small muted" style="margin:2px 0 0">المحيط ${per.toFixed(1)} م</p></div>
+        <div class="card flat"><h3 class="small">الدهان</h3><p style="font-size:22px;font-weight:800;margin:0">${liters.toFixed(1)} لتر</p><p class="small muted" style="margin:2px 0 0">لوجه واحد · ×2 للوجهين = ${(liters*2).toFixed(1)} لتر</p></div>
+        <div class="card flat"><h3 class="small">السيراميك</h3><p style="font-size:22px;font-weight:800;margin:0">${tileArea.toFixed(1)} م²</p><p class="small muted" style="margin:2px 0 0">شامل 10٪ هدر</p></div>
+        <div class="card flat"><h3 class="small">التكييف</h3><p style="font-size:22px;font-weight:800;margin:0">~${M.num(btu)} BTU</p><p class="small muted" style="margin:2px 0 0">حوالي ${tons} طن تبريد</p></div>`;
+    }
+    [L,W,H].forEach(i=>i.addEventListener('input', calc)); walls.addEventListener('change', calc); calc();
+  };
+})();
+
+/* ===== sections/law.js ===== */
+/* ٤ — المحامي */
+(function(){
+  const M = window.MAHAN;
+
+  M.views.law = function(root){
+    root.innerHTML = `
+      <div class="section-head">
+        <span class="eyebrow">القسم ٠٤</span>
+        <h1>المحامي</h1>
+        <p>مذكرة بتتكتب مرة واحدة وتتطبع على طول، ملف قضية مش ناسي حاجة، وحاسبة مواعيد بتفهم إجازة الجمعة والسبت.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div><h3>مُولّد المذكرة</h3><p>املأ الخانات، والمذكرة تتكتب قدامك بالتنسيق الرسمي. تتطبع أو تنسخ.</p></div>
+          <span class="badge gray">بتتحفظ تلقائيًا</span>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>نوع المذكرة</label><select id="mType">${M.MEMO_TYPES.map(t=>`<option>${t}</option>`).join('')}</select></div>
+          <div class="field"><label>المحكمة</label><input type="text" id="mCourt" placeholder="محكمة … الابتدائية — الدائرة …"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>رقم الدعوى</label><input type="text" id="mCase" placeholder="1234"></div>
+          <div class="field"><label>السنة</label><input type="text" id="mYear" placeholder="2026"></div>
+          <div class="field"><label>اسم المحامي</label><input type="text" id="mLawyer" placeholder="عبد الرحمن أحمد مكي"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>المدعي / الطاعن</label><input type="text" id="mP1"></div>
+          <div class="field"><label>المدعى عليه / المطعون ضده</label><input type="text" id="mP2"></div>
+        </div>
+        <div class="field"><label>الوقائع</label><textarea id="mFacts" placeholder="اكتب الوقائع باختصار مرتّب: التاريخ، الأطراف، ما حدث، المستندات المؤيدة."></textarea></div>
+        <div class="field"><label>الأسانيد القانونية</label><textarea id="mLaw" placeholder="مثال: المادة ١٤٨ من القانون المدني — العقد شريعة المتعاقدين."></textarea></div>
+        <div class="field"><label>الطلبات</label><textarea id="mReq" placeholder="١- قبول المذكرة شكلاً. ٢- …"></textarea></div>
+        <div class="row">
+          <button class="btn primary" id="mPrint">طباعة / PDF</button>
+          <button class="btn" id="mCopy">نسخ النص</button>
+          <button class="btn ghost" id="mReset">تفريغ</button>
+        </div>
+        <div class="divider"></div>
+        <div class="print-only" style="text-align:center;margin-bottom:14px">
+          <div style="font-size:16pt;font-weight:700">بسم الله الرحمن الرحيم</div>
+        </div>
+        <div id="memoOut" style="background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:22px;line-height:2.1"></div>
+      </div>
+
+      <div class="grid two" style="margin-top:16px">
+        <div class="card">
+          <div class="card-head"><div><h3>ملف القضية</h3><p>علّم على اللي خلص — بيتحفظ.</p></div></div>
+          <div id="caseList" class="stack" style="gap:8px"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>حاسبة المواعيد</h3><p>تاريخ + عدد أيام، مع استبعاد الجمعة والسبت.</p></div></div>
+          <div class="field-row">
+            <div class="field"><label>تاريخ البداية</label><input type="date" id="dlDate"></div>
+            <div class="field"><label>عدد الأيام</label><input type="number" id="dlDays" value="15" min="1"></div>
+          </div>
+          <div class="row" style="margin-bottom:10px">
+            <label class="check"><input type="checkbox" id="dlSkip" checked> استبعد الجمعة والسبت</label>
+          </div>
+          <div id="dlOut" class="note"></div>
+          <div class="small muted" style="margin-top:10px">الحاسبة أداة تنظيمية، ومش بديل عن قواعد حساب المواعيد والإجازات القضائية المقررة قانونًا — راجع القواعد المطبقة أمام دائرتك.</div>
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:16px">
+        <div class="card">
+          <div class="card-head"><div><h3>أشهر القوانين المصرية</h3><p>الأرقام الرسمية للرجوع السريع — راجع آخر التعديلات قبل الاستخدام.</p></div></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>القانون</th><th class="num">الرقم</th><th>المجال</th></tr></thead>
+            <tbody>${M.LAWS.map(l=>`<tr><td>${l.name}</td><td class="num">${l.no}</td><td class="small muted">${l.field}</td></tr>`).join('')}</tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>مصطلحات لازم تكون في دمك</h3><p>تعريف سطر واحد لكل مصطلح.</p></div></div>
+          <div class="stack" style="gap:9px">
+            ${M.LEGAL_TERMS.map(t=>`<div><h3 class="small">${t.t}</h3><p class="small muted" style="margin:0">${t.d}</p></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    /* ---- memo ---- */
+    const fields=['mType','mCourt','mCase','mYear','mLawyer','mP1','mP2','mFacts','mLaw','mReq'];
+    const out=root.querySelector('#memoOut');
+    const saved=M.store.get('memo', {});
+    fields.forEach(id=>{ const el=root.querySelector('#'+id); if(saved[id]) el.value=saved[id]; });
+    function buildMemo(){
+      const v={}; fields.forEach(id=>v[id]=root.querySelector('#'+id).value.trim());
+      M.store.set('memo', v);
+      const lines=[];
+      lines.push(`<div style="text-align:center;font-weight:800;font-size:19px;margin-bottom:4px">${M.esc(v.mType||'مذكرة')}</div>`);
+      if(v.mCourt) lines.push(`<div style="text-align:center;margin-bottom:14px">${M.esc(v.mCourt)}</div>`);
+      if(v.mCase||v.mYear) lines.push(`<div style="text-align:center;margin-bottom:16px">الدعوى رقم ${M.esc(v.mCase||'…')} لسنة ${M.esc(v.mYear||'…')} مدني</div>`);
+      if(v.mP1||v.mP2) lines.push(`<div style="margin-bottom:14px"><b>الطرف الأول:</b> ${M.esc(v.mP1||'…')}<br><b>الطرف الثاني:</b> ${M.esc(v.mP2||'…')}</div>`);
+      if(v.mFacts) lines.push(`<h3 style="margin:14px 0 6px">الوقائع</h3><div style="white-space:pre-wrap">${M.esc(v.mFacts)}</div>`);
+      if(v.mLaw) lines.push(`<h3 style="margin:14px 0 6px">الأسانيد القانونية</h3><div style="white-space:pre-wrap">${M.esc(v.mLaw)}</div>`);
+      if(v.mReq) lines.push(`<h3 style="margin:14px 0 6px">الطلبات</h3><div style="white-space:pre-wrap">${M.esc(v.mReq)}</div>`);
+      lines.push(`<div style="margin-top:26px;text-align:left">${M.esc(v.mLawyer||'')}${v.mLawyer?'<br>المحامي':'المحامي'}</div>`);
+      out.innerHTML=lines.join('');
+    }
+    fields.forEach(id=>root.querySelector('#'+id).addEventListener('input', buildMemo));
+    buildMemo();
+    root.querySelector('#mPrint').addEventListener('click', ()=>window.print());
+    root.querySelector('#mCopy').addEventListener('click', ()=>{
+      const v={}; fields.forEach(id=>v[id]=root.querySelector('#'+id).value.trim());
+      M.copy(`${v.mType||'مذكرة'}\n${v.mCourt||''}\nالدعوى رقم ${v.mCase||''} لسنة ${v.mYear||''}\n\nالوقائع:\n${v.mFacts||''}\n\nالأسانيد القانونية:\n${v.mLaw||''}\n\nالطلبات:\n${v.mReq||''}\n\n${v.mLawyer||''}`);
+    });
+    root.querySelector('#mReset').addEventListener('click', ()=>{
+      fields.forEach(id=>root.querySelector('#'+id).value='');
+      buildMemo(); M.toast('اتفرغت');
+    });
+
+    /* ---- case checklist ---- */
+    const caseList=root.querySelector('#caseList');
+    let checks=M.store.get('caseChecks', M.CASE_CHECKLIST.map(()=>false));
+    if(checks.length!==M.CASE_CHECKLIST.length) checks=M.CASE_CHECKLIST.map(()=>false);
+    function renderChecks(){
+      caseList.innerHTML=M.CASE_CHECKLIST.map((c,i)=>`<label class="check" style="justify-content:flex-start"><input type="checkbox" data-ci="${i}" ${checks[i]?'checked':''}> ${c}</label>`).join('');
+    }
+    caseList.addEventListener('change', e=>{
+      const i=e.target.dataset.ci; if(i==null) return;
+      checks[+i]=e.target.checked; M.store.set('caseChecks', checks);
+    });
+    renderChecks();
+
+    /* ---- deadline ---- */
+    const dlDate=root.querySelector('#dlDate'), dlDays=root.querySelector('#dlDays'), dlSkip=root.querySelector('#dlSkip'), dlOut=root.querySelector('#dlOut');
+    dlDate.value=new Date().toISOString().slice(0,10);
+    function dlCalc(){
+      if(!dlDate.value) return;
+      const start=new Date(dlDate.value+'T12:00:00');
+      let days=+dlDays.value||0;
+      let d=new Date(start);
+      if(dlSkip.checked){
+        let added=0;
+        while(added<days){
+          d.setDate(d.getDate()+1);
+          const wd=d.getDay();
+          if(wd!==5 && wd!==6) added++;
+        }
+      } else {
+        d.setDate(d.getDate()+days);
+      }
+      const fmt=new Intl.DateTimeFormat('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+      dlOut.innerHTML=`الموعد: <b>${fmt.format(d)}</b><br><span class="small">${dlSkip.checked?'محسوب بأيام العمل (بدون جمعة وسبت)':'محسوب بأيام عادية (تقويم) '} — ${days} يوم من ${fmt.format(start)}</span>`;
+    }
+    [dlDate,dlDays,dlSkip].forEach(i=>i.addEventListener('input', dlCalc));
+    dlSkip.addEventListener('change', dlCalc);
+    dlCalc();
+  };
+})();
+
+/* ===== sections/quran.js ===== */
+/* ٥ — قرآن وحديث وقصص الأنبياء */
+(function(){
+  const M = window.MAHAN;
+
+  const QURAN_API='https://api.alquran.cloud/v1';
+  const HADITH_API='https://hadeethenc.com/api/v1';
+  const RECITERS_API='https://mp3quran.net/api/v3/reciters?language=ar';
+  const surahCache={};
+
+  async function getJSON(url){
+    const r=await fetch(url);
+    if(!r.ok) throw new Error('الخادم رجّع '+r.status);
+    return r.json();
+  }
+
+  M.views.quran = function(root){
+    root.innerHTML = `
+      <div class="section-head">
+        <span class="eyebrow">القسم ٠٥</span>
+        <h1>قرآن وحديث وقصص الأنبياء</h1>
+        <p>نص المصحف والتفسير من واجهة AlQuran Cloud، التلاوات من mp3quran، والأحاديث من موسوعة الحديث المترجمة (hadeethenc) — وكل نص بيتحمّل من مصدره وقت فتحه.</p>
+      </div>
+
+      <div class="tabs" id="qTabs">
+        <button class="tab active" data-q="read">المصحف والتلاوة</button>
+        <button class="tab" data-q="hadith">أحاديث مصححة</button>
+        <button class="tab" data-q="stories">قصص الأنبياء</button>
+        <button class="tab" data-q="adhkar">أذكار</button>
+      </div>
+
+      <div id="qBody"></div>
+    `;
+
+    const tabs=root.querySelector('#qTabs'), body=root.querySelector('#qBody');
+    let current='read';
+
+    tabs.addEventListener('click', e=>{
+      const b=e.target.closest('.tab'); if(!b) return;
+      tabs.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      b.classList.add('active'); current=b.dataset.q;
+      ({read:renderRead, hadith:renderHadith, stories:renderStories, adhkar:renderAdhkar})[current]();
+    });
+
+    /* ================= المصحف ================= */
+    async function renderRead(){
+      body.innerHTML=`
+        <div class="card">
+          <div class="card-head"><div><h3>المصحف والتلاوة</h3><p>اختر السورة والقارئ، والنص والتفسير بيتحمّلوا على طول.</p></div><span class="badge teal">مصدر: AlQuran Cloud</span></div>
+          <div class="field-row">
+            <div class="field"><label>السورة</label><select id="qSurah"><option value="">بتحميل قائمة السور…</option></select></div>
+            <div class="field"><label>القارئ</label><select id="qReciter"><option value="">بتحميل القراء…</option></select></div>
+            <div class="field"><label>التفسير</label><select id="qTafsir">
+              <option value="">بدون تفسير</option>
+              <option value="ar.muyassar" selected>تفسير الميسر</option>
+              <option value="ar.jalalayn">تفسير الجلالين</option>
+              <option value="ar.qurtubi">تفسير القرطبي</option>
+              <option value="ar.baghawi">تفسير البغوي</option>
+            </select></div>
+          </div>
+          <div id="qAudioWrap" style="margin:6px 0 14px"></div>
+          <div id="qText" class="skeleton">اختر سورة.</div>
+        </div>`;
+
+      const sel=body.querySelector('#qSurah'), rec=body.querySelector('#qReciter'), taf=body.querySelector('#qTafsir');
+      const textBox=body.querySelector('#qText'), audioWrap=body.querySelector('#qAudioWrap');
+      let surahs=[];
+
+      try{
+        const data=await getJSON(QURAN_API+'/surah');
+        surahs=data.data;
+        sel.innerHTML=surahs.map(s=>`<option value="${s.number}">${s.number}. ${s.name} — ${s.numberOfAyahs} آية</option>`).join('');
+      }catch(e){ sel.innerHTML='<option>تعذّر تحميل قائمة السور</option>'; }
+
+      try{
+        const recs=(await getJSON(RECITERS_API)).reciters;
+        const hafs=recs.filter(r=>(r.moshaf||[]).some(m=>m.surah_total===114));
+        const famous=['عبد الباسط عبد الصمد','محمد صديق المنشاوي','محمود خليل الحصري','مشاري راشد العفاسي','ماهر المعيقلي','عبد الرحمن السديس','سعد الغامدي','أحمد بن علي العجمي','ياسر الدوسري','محمد الغزالي','أحمد عبد الرازق النصر','خالد الجليل','فارس عباد','علي الحذيفي','محمد أيوب','أبو بكر الشاطري','منصور السالمي','هزاع البلوشي','عبد الله بصفر','إبراهيم الأخضر'];
+        const norm=t=>t.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
+        const picked=[];
+        famous.forEach(f=>{
+          const parts=norm(f).split(' ').filter(w=>w.length>2);
+          const found=hafs.find(r=>{ const rn=norm(r.name); return parts.every(w=>rn.includes(w)); });
+          if(found && !picked.find(p=>p.id===found.id)) picked.push(found);
+        });
+        const list=(picked.length>=5?picked:hafs.slice(0,25));
+        rec.innerHTML=list.map(r=>{
+          const m=r.moshaf.find(x=>x.surah_total===114);
+          return `<option value="${m.server}">${r.name} — ${m.name}</option>`;
+        }).join('');
+      }catch(e){ rec.innerHTML='<option>تعذّر تحميل القراء</option>'; }
+
+      async function loadSurah(){
+        const n=+sel.value; if(!n) return;
+        textBox.innerHTML='<span class="spinner"></span> بتحميل النص…';
+        audioWrap.innerHTML='';
+        const server=rec.value;
+        if(server){
+          const url=server + String(n).padStart(3,'0') + '.mp3';
+          audioWrap.innerHTML=`<audio controls preload="none" style="width:100%" src="${url}"></audio>
+            <div class="tiny muted" style="margin-top:4px">التلاوة من mp3quran.net — <span dir="ltr">${url}</span></div>`;
+        }
+        try{
+          if(!surahCache[n]) surahCache[n]=await getJSON(QURAN_API+'/surah/'+n+'/quran-uthmani');
+          const s=surahCache[n].data;
+          let tafsirMap={};
+          if(taf.value){
+            const t=await getJSON(QURAN_API+'/surah/'+n+'/'+taf.value);
+            t.data.ayahs.forEach(a=>tafsirMap[a.numberInSurah]=a.text);
+          }
+          textBox.innerHTML=`
+            <div class="spread" style="margin-bottom:8px">
+              <h3>${s.name}</h3>
+              <span class="small muted">${s.revelationType==='Meccan'?'مكية':'مدنية'} · ${s.numberOfAyahs} آية</span>
+            </div>
+            ${s.ayahs.map(a=>`<div class="ayah"><span class="n">${a.numberInSurah}</span><div><div class="t">${a.text.replace(/^\uFEFF/,'')}</div>${tafsirMap[a.numberInSurah]?`<div class="tafsir">${tafsirMap[a.numberInSurah]}</div>`:''}</div></div>`).join('')}
+            <div class="small muted" style="margin-top:10px">النص برواية حفص عن عاصم (رسم عثماني) — المصدر: api.alquran.cloud</div>`;
+        }catch(e){
+          textBox.innerHTML=`<div class="note warn">تعذّر تحميل السورة (${M.esc(e.message)}). جرّب تاني أو غيّر السورة.</div>`;
+        }
+      }
+      sel.addEventListener('change', loadSurah);
+      if(sel.value) loadSurah();
+      taf.addEventListener('change', ()=>{ if(sel.value) loadSurah(); });
+      rec.addEventListener('change', ()=>{ if(sel.value) loadSurah(); });
+    }
+
+    /* ================= الحديث ================= */
+    async function renderHadith(){
+      body.innerHTML=`
+        <div class="card">
+          <div class="card-head"><div><h3>أحاديث مصححة</h3><p>من موسوعة الحديث المترجمة — كل حديث بدرجته ومراجعه.</p></div><span class="badge teal">مصدر: hadeethenc</span></div>
+          <div class="chips" id="hCats"><span class="small muted"><span class="spinner"></span> بتحميل الأبواب…</span></div>
+          <div id="hList" style="margin-top:14px"></div>
+          <div id="hDetail"></div>
+        </div>`;
+      const cats=body.querySelector('#hCats'), list=body.querySelector('#hList'), detail=body.querySelector('#hDetail');
+      let roots=[];
+      try{ roots=await getJSON(HADITH_API+'/categories/roots/?language=ar'); }
+      catch(e){ cats.innerHTML='<div class="note warn">تعذّر تحميل الأبواب.</div>'; return; }
+      cats.innerHTML=roots.map((c,i)=>`<button class="chip" data-cat="${c.id}" data-title="${M.esc(c.title)}" style="cursor:pointer">${c.title} <b style="color:var(--gold)">${c.hadeeths_count}</b></button>`).join('');
+
+      let page=1, catId=null, catTitle='';
+      async function loadList(){
+        list.innerHTML='<span class="spinner"></span> بتحميل الأحاديث…';
+        detail.innerHTML='';
+        try{
+          const res=await getJSON(`${HADITH_API}/hadeeths/list/?language=ar&category_id=${catId}&page=${page}&per_page=8`);
+          const items=res.data||[];
+          list.innerHTML=`
+            <div class="spread" style="margin-bottom:8px"><h3 class="small">${catTitle} — صفحة ${page}</h3>
+              <div class="row"><button class="btn sm ghost" id="hPrev" ${page<=1?'disabled':''}>السابق</button><button class="btn sm ghost" id="hNext" ${items.length<8?'disabled':''}>التالي</button></div>
+            </div>
+            ${items.map(h=>`<div class="card flat" style="margin-bottom:8px;cursor:pointer" data-hid="${h.id}">
+              <div class="small" style="font-weight:700">${h.title}</div>
+            </div>`).join('')}`;
+          list.querySelector('#hPrev').addEventListener('click', ()=>{ if(page>1){page--; loadList();} });
+          list.querySelector('#hNext').addEventListener('click', ()=>{ page++; loadList(); });
+          list.querySelectorAll('[data-hid]').forEach(el=>el.addEventListener('click', ()=>loadOne(el.dataset.hid)));
+        }catch(e){ list.innerHTML=`<div class="note warn">تعذّر تحميل الأحاديث (${M.esc(e.message)}).</div>`; }
+      }
+      async function loadOne(id){
+        detail.innerHTML='<div class="card" style="margin-top:12px"><span class="spinner"></span> بتحميل الحديث…</div>';
+        try{
+          const h=await getJSON(`${HADITH_API}/hadeeths/one/?language=ar&id=${id}`);
+          const refs=String(h.reference||'').split('\n').filter(Boolean);
+          detail.innerHTML=`
+            <div class="card" style="margin-top:12px;border-color:rgba(212,175,55,.4)">
+              <div class="card-head"><div><h3>${h.title||'حديث'}</h3><p>${h.attribution||''}</p></div><span class="badge">${h.grade||''}</span></div>
+              <div style="font-size:16px;line-height:2.1;margin-bottom:10px">${h.hadeeth||''}</div>
+              ${h.explanation?`<div class="note gold small" style="margin-bottom:10px"><b>الشرح:</b> ${h.explanation}</div>`:''}
+              <div class="small muted"><b>المراجع:</b><br>${refs.map(r=>'• '+r).join('<br>')}</div>
+              <div class="tiny muted" style="margin-top:8px">المصدر: الموسوعة الحديثية المترجمة (hadeethenc.com) — إشراف علمي على المحتوى.</div>
+            </div>`;
+        }catch(e){ detail.innerHTML=`<div class="note warn">تعذّر تحميل الحديث (${M.esc(e.message)}).</div>`; }
+      }
+      cats.addEventListener('click', e=>{
+        const b=e.target.closest('[data-cat]'); if(!b) return;
+        cats.querySelectorAll('.chip').forEach(c=>c.style.borderColor='');
+        b.style.borderColor='var(--gold)';
+        catId=b.dataset.cat; catTitle=b.dataset.title; page=1; loadList();
+      });
+      catId=roots[0] && roots[0].id; catTitle=roots[0] && roots[0].title;
+      if(catId) loadList();
+    }
+
+    /* ================= قصص الأنبياء ================= */
+    async function renderStories(){
+      body.innerHTML=`
+        <div class="card">
+          <div class="card-head"><div><h3>قصص الأنبياء</h3><p>اضغط على أي نبي، ويظهر نص الآيات اللي بتحكي قصته من المصحف مباشرة.</p></div><span class="badge teal">الآيات من المصحف</span></div>
+          <div class="grid auto" id="pCards">
+            ${M.PROPHET_STORIES.map((s,i)=>`<button class="card flat" data-p="${i}" style="text-align:right;cursor:pointer;border:1px solid var(--line)">
+              <h3 class="small" style="margin:0 0 4px">${s.name}</h3>
+              <span class="tiny" style="color:var(--gold)">${s.tag}</span>
+              <p class="tiny muted" style="margin:6px 0 0">${s.refs.map(r=>r[0]+' '+r[2]+'–'+r[3]).join(' · ')}</p>
+            </button>`).join('')}
+          </div>
+          <div id="pDetail" style="margin-top:14px"></div>
+        </div>`;
+      const detail=body.querySelector('#pDetail');
+      body.querySelector('#pCards').addEventListener('click', async e=>{
+        const b=e.target.closest('[data-p]'); if(!b) return;
+        const s=M.PROPHET_STORIES[+b.dataset.p];
+        detail.innerHTML='<div class="card"><span class="spinner"></span> بتحميل الآيات…</div>';
+        const chunks=[];
+        try{
+          for(const [sName, num, from, to] of s.refs){
+            if(!surahCache[num]) surahCache[num]=(await getJSON(QURAN_API+'/surah/'+num+'/quran-uthmani'));
+            const ayahs=surahCache[num].data.ayahs.filter(a=>a.numberInSurah>=from && a.numberInSurah<=to);
+            chunks.push(`<h3 class="small" style="margin:12px 0 4px;color:var(--gold)">سورة ${sName} (${from}–${to})</h3>`+
+              ayahs.map(a=>`<div class="ayah"><span class="n">${a.numberInSurah}</span><div class="t">${a.text.replace(/^\uFEFF/,'')}</div></div>`).join(''));
+          }
+          detail.innerHTML=`<div class="card" style="border-color:rgba(212,175,55,.35)">
+            <h3>${s.name}</h3>
+            <p class="small muted">${s.lesson}</p>
+            <div class="divider"></div>
+            ${chunks.join('')}
+            <div class="tiny muted" style="margin-top:10px">النص من api.alquran.cloud (رسم عثماني). القصة هنا مختصرة، والتفصيل في الآيات نفسها.</div>
+          </div>`;
+        }catch(err){
+          detail.innerHTML=`<div class="note warn">تعذّر تحميل الآيات (${M.esc(err.message)}).</div>`;
+        }
+      });
+    }
+
+    /* ================= أذكار ================= */
+    function renderAdhkar(){
+      body.innerHTML=`
+        <div class="card">
+          <div class="card-head"><div><h3>أذكار اليوم</h3><p>ستة أذكار أساسية بالصيغة الصحيحة.</p></div></div>
+          <div class="grid two">
+            ${M.ADHKAR.map(a=>`<div class="card flat"><h3 class="small">${a.t}</h3><div style="font-family:var(--quran);font-size:19px;line-height:2">${a.d}</div></div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    renderRead();
+  };
+})();
+
+/* ===== sections/football.js ===== */
+/* ٦ — الكورة */
+(function(){
+  const M = window.MAHAN;
+  const API='https://www.thesportsdb.com/api/v1/json/123/';
+
+  function season(){
+    const d=new Date();
+    const y=d.getFullYear();
+    return d.getMonth()>=6 ? `${y}-${y+1}` : `${y-1}-${y}`;
+  }
+  function todayISO(){
+    const d=new Date();
+    return d.toISOString().slice(0,10);
+  }
+  async function getJSON(url){
+    const r=await fetch(url);
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }
+  function matchRow(ev){
+    const home=ev.strHomeTeam||'', away=ev.strAwayTeam||'';
+    const hs=ev.intHomeScore, as=ev.intAwayScore;
+    const played = hs!=null && hs!=='' && as!=null && as!=='';
+    const badgeH=ev.strHomeTeamBadge||ev.strHomeTeamBadge||'', badgeA=ev.strAwayTeamBadge||'';
+    const when=ev.strTimestamp? M.cairoDate(ev.strTimestamp)+' · '+M.cairoTime(ev.strTimestamp)
+      : (ev.dateEvent? ev.dateEvent+' · '+(ev.strTime||'').slice(0,5) : '');
+    return `<div class="match">
+      <div class="team home">${home}${badgeH?`<img src="${badgeH}/tiny" alt="" loading="lazy">`:''}</div>
+      <div class="mid">${played?`<b>${hs} - ${as}</b>`:`<b style="font-size:13px">${ev.strTime?ev.strTime.slice(0,5):'—'}</b>`}<span>${when}</span></div>
+      <div class="team away">${badgeA?`<img src="${badgeA}/tiny" alt="" loading="lazy">`:''}${away}</div>
+    </div>`;
+  }
+
+  M.views.football = function(root){
+    root.innerHTML = `
+      <div class="section-head">
+        <span class="eyebrow">القسم ٠٦</span>
+        <h1>الكورة</h1>
+        <p>مواعيد المباريات بتوقيت القاهرة، النتائج، وترتيب الدوريات — بيانات حيّة من TheSportsDB.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>الدوريات</h3><p>اختر الدوري، وبعدين نوع البيانات.</p></div><span class="badge teal">بيانات حيّة</span></div>
+        <div class="chips" id="lgChips"></div>
+        <div class="tabs" id="fbTabs" style="margin-top:14px">
+          <button class="tab active" data-fb="today">مباريات اليوم</button>
+          <button class="tab" data-fb="next">القادمة</button>
+          <button class="tab" data-fb="past">آخر النتائج</button>
+          <button class="tab" data-fb="table">الترتيب</button>
+          <button class="tab" data-fb="scorers">الهدافون والكروت</button>
+        </div>
+        <div id="fbBody" class="skeleton">بتحميل…</div>
+        <div class="tiny muted" style="margin-top:12px">المصدر: TheSportsDB (النسخة المجانية) — التوقيت معروض بتوقيت القاهرة. الترتيب والمواعيد بتتحدث من الخادم، فلو ظهرت فاضية جرّب تحديث الصفحة.</div>
+      </div>
+    `;
+
+    const chips=root.querySelector('#lgChips'), tabs=root.querySelector('#fbTabs'), out=root.querySelector('#fbBody');
+    let leagueId=M.store.get('fbLeague', M.LEAGUES[0].id);
+    let mode='today';
+
+    chips.innerHTML=M.LEAGUES.map(l=>`<button class="chip" data-lg="${l.id}" style="cursor:pointer">${l.name}</button>`).join('');
+    function paintChips(){
+      chips.querySelectorAll('[data-lg]').forEach(c=>{
+        const on=c.dataset.lg===leagueId;
+        c.style.borderColor = on? 'var(--gold)' : '';
+        c.style.color = on? 'var(--gold)' : '';
+        c.style.background = on? 'var(--gold-soft)' : '';
+      });
+    }
+    chips.addEventListener('click', e=>{
+      const b=e.target.closest('[data-lg]'); if(!b) return;
+      leagueId=b.dataset.lg; M.store.set('fbLeague', leagueId); paintChips(); load();
+    });
+    tabs.addEventListener('click', e=>{
+      const b=e.target.closest('.tab'); if(!b) return;
+      tabs.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      b.classList.add('active'); mode=b.dataset.fb; load();
+    });
+    paintChips();
+
+    async function load(){
+      out.innerHTML='<span class="spinner"></span> بتحميل البيانات…';
+      try{
+        if(mode==='today'){
+          const data=await getJSON(`${API}eventsday.php?d=${todayISO()}&l=${leagueId}`);
+          const evs=data.events||[];
+          out.innerHTML = evs.length ? evs.map(matchRow).join('')
+            : `<div class="note">مفيش مباريات النهاردة في الدوري ده. جرّب «القادمة».</div>`;
+        }
+        else if(mode==='next'){
+          const data=await getJSON(`${API}eventsnextleague.php?id=${leagueId}`);
+          const evs=(data.events||[]).slice(0,15);
+          out.innerHTML = evs.length ? evs.map(matchRow).join('') : '<div class="note">مفيش مباريات قادمة متاحة حاليًا.</div>';
+        }
+        else if(mode==='past'){
+          const data=await getJSON(`${API}eventspastleague.php?id=${leagueId}`);
+          const evs=(data.events||[]).slice(0,15);
+          out.innerHTML = evs.length ? evs.map(matchRow).join('') : '<div class="note">مفيش نتائج متاحة حاليًا.</div>';
+        }
+        else if(mode==='table'){
+          const data=await getJSON(`${API}lookuptable.php?l=${leagueId}&s=${season()}`);
+          const rows=data.table||[];
+          if(!rows.length){ out.innerHTML='<div class="note">الترتيب مش متاح للدوري ده حاليًا.</div>'; return; }
+          out.innerHTML=`<div class="table-wrap"><table>
+            <thead><tr><th class="num">#</th><th>الفريق</th><th class="num">لعب</th><th class="num">ف</th><th class="num">ت</th><th class="num">خ</th><th class="num">له</th><th class="num">عليه</th><th class="num">نقاط</th></tr></thead>
+            <tbody>${rows.map(r=>`<tr>
+              <td class="num">${r.intRank}</td>
+              <td>${r.strTeam}${r.strBadge?` <img src="${r.strBadge}/tiny" alt="" style="width:18px;height:18px;object-fit:contain;vertical-align:-3px" loading="lazy">`:''}</td>
+              <td class="num">${r.intPlayed??'—'}</td><td class="num">${r.intWin??'—'}</td><td class="num">${r.intDraw??'—'}</td>
+              <td class="num">${r.intLoss??'—'}</td><td class="num">${r.intGoalsFor??'—'}</td><td class="num">${r.intGoalsAgainst??'—'}</td>
+              <td class="num"><b>${r.intPoints??'—'}</b></td></tr>`).join('')}</tbody>
+          </table></div><div class="tiny muted" style="margin-top:8px">موسم ${season()}</div>`;
+        }
+        else {
+          out.innerHTML=`<div class="stack">
+            <div class="note warn">قوائم الهدافين وسجل الكروت مش متاحة في النسخة المجانية من الواجهة اللي بنستخدمها (TheSportsDB). عشان متبقاش أرقام قديمة أو غلط، مش هعرضها من مصدر غير موثوق.</div>
+            <div class="card flat">
+              <h3 class="small">البديل الرسمي</h3>
+              <p class="small muted" style="margin-bottom:8px">افتح صفحة الدوري الرسمية وتلاقي الهدافين والكروت محدّثة من المنظّم نفسه:</p>
+              <div class="row">
+                <a class="btn sm" target="_blank" rel="noopener" href="https://www.premierleague.com/stats/top/players/goals">الدوري الإنجليزي</a>
+                <a class="btn sm" target="_blank" rel="noopener" href="https://www.laliga.com/en-GB/stats">الدوري الإسباني</a>
+                <a class="btn sm" target="_blank" rel="noopener" href="https://www.legaseriea.it/en/serie-a/statistics">الدوري الإيطالي</a>
+                <a class="btn sm" target="_blank" rel="noopener" href="https://www.bundesliga.com/en/bundesliga/stats/players/goals">الدوري الألماني</a>
+                <a class="btn sm" target="_blank" rel="noopener" href="https://www.ligue1.com/statistiques">الدوري الفرنسي</a>
+                <a class="btn sm" target="_blank" rel="noopener" href="https://www.spl.com.sa/ar">دوري روشن السعودي</a>
+              </div>
+            </div>
+          </div>`;
+        }
+      }catch(err){
+        out.innerHTML=`<div class="note warn">تعذّر تحميل البيانات (${M.esc(err.message)}). جرّب تحديث الصفحة أو غيّر الدوري.</div>`;
+      }
+    }
+    load();
+  };
+})();
+
+/* ===== sections/stories.js ===== */
+/* ٨ — قصص كوميدية وأطفال */
+(function(){
+  const M = window.MAHAN;
+
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+  const OPENERS=[
+    'الدنيا كانت هادية جدًا، وبالظبط في اللحظة اللي مفيهاش حاجة متوقعة…',
+    'كل حاجة كانت ماشية تمام، وده بالظبط اللي خلّى اللي جاي مفاجأة.',
+    'النهاردة كان يوم عادي… لحد الدقيقة اللي بعدها.',
+    'محدش كان متوقع حاجة، وده اللي خلّى الحكاية تستاهل تتحكي.'
+  ];
+  const KID_OPENERS=[
+    'كان يا ما كان، في مكان بعيد شوية،',
+    'في يوم من الأيام، والدنيا لسه بتفتح عينيها،',
+    'قبل ما الشمس تطلع، وفي هدوء الصبح،'
+  ];
+
+  M.views.stories = function(root){
+    root.innerHTML = `
+      <div class="section-head">
+        <span class="eyebrow">القسم ٠٨</span>
+        <h1>قصص كوميدية وأطفال</h1>
+        <p>مولّد قصص بيبني حكاية كاملة من عناصر تختارها — كوميدي للكبار أو حكاية قبل النوم ب moral واضح.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div><h3>مولّد الحكاية</h3><p>اختار العناصر ودوس «حكاية جديدة» — كل مرة النتيجة مختلفة.</p></div></div>
+        <div class="tabs" id="stMode">
+          <button class="tab active" data-mode="comedy">كوميدي</button>
+          <button class="tab" data-mode="kids">قبل النوم للأطفال</button>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>البطل</label><select id="stHero"></select></div>
+          <div class="field"><label>المكان</label><select id="stPlace"></select></div>
+          <div class="field"><label>المشكلة</label><select id="stProblem"></select></div>
+          <div class="field"><label>المغزى</label><select id="stMoral"></select></div>
+        </div>
+        <div class="row" style="margin-bottom:14px">
+          <button class="btn primary" id="stGen">حكاية جديدة</button>
+          <button class="btn" id="stCopy">نسخ</button>
+          <button class="btn ghost" id="stDl">تنزيل ملف</button>
+        </div>
+        <div class="card flat" id="stOut" style="min-height:120px"></div>
+      </div>
+
+      <div class="grid two" style="margin-top:16px">
+        <div class="card">
+          <div class="card-head"><div><h3>إزاي تبني قصة كوميدية</h3><p>التركيبة اللي بتضحك فعلًا.</p></div></div>
+          <div class="stack" style="gap:10px">
+            <div><h3 class="small">١. شخصية عادية في موقف غير عادي</h3><p class="small muted" style="margin:0">الضحك بييجي من التضارب، مش من النكتة. خلي البطل جدّي وهو في موقف سخيف.</p></div>
+            <div><h3 class="small">٢. قاعدة الثلاثة</h3><p class="small muted" style="margin:0">حاجة تحصل مرتين عادي، والتالتة تكسر التوقع. دي أقدم تركيبة كوميدية.</p></div>
+            <div><h3 class="small">٣. التصعيد</h3><p class="small muted" style="margin:0">كل محاولة حل تزيد المشكلة. لو المشكلة اتحلت بسرعة، مفيش حكاية.</p></div>
+            <div><h3 class="small">٤. نهاية من غير وعظ</h3><p class="small muted" style="margin:0">سيب المغزى يبان من الحدث، ومتقولوش على لسان راوي.</p></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>هيكل حكاية قبل النوم</h3><p>خمس خطوات، ٣ دقايق قراءة.</p></div></div>
+          <div class="stack" style="gap:10px">
+            <div><h3 class="small">١. البداية الهادية</h3><p class="small muted" style="margin:0">عرّف المكان والبطل في سطرين، بصوت هادي وإيقاع بطيء.</p></div>
+            <div><h3 class="small">٢. الحاجة اللي اتغيرت</h3><p class="small muted" style="margin:0">حاجة صغيرة تخرج عن المألوف — طير اتكلم، أو باب ظهر في الحيط.</p></div>
+            <div><h3 class="small">٣. المحاولة</h3><p class="small muted" style="margin:0">البطل يحاول يحل المشكلة، ويفشل مرة أو مرتين — من غير خوف ولا قلق.</p></div>
+            <div><h3 class="small">٤. المساعدة</h3><p class="small muted" style="margin:0">صاحب أو فكرة تساعده. الطفل بيحب يشوف التعاون.</p></div>
+            <div><h3 class="small">٥. النهاية والمغزى</h3><p class="small muted" style="margin:0">كل حاجة ترجع أحسن من الأول، وجملة واحدة تقول المغزى في آخر سطر.</p></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const hero=root.querySelector('#stHero'), place=root.querySelector('#stPlace'), problem=root.querySelector('#stProblem'), moral=root.querySelector('#stMoral');
+    const out=root.querySelector('#stOut'), modeTabs=root.querySelector('#stMode');
+    let mode='comedy';
+
+    function fill(){
+      const P=M.STORY_PARTS;
+      const set=(sel,arr)=>sel.innerHTML=arr.map(x=>`<option>${x}</option>`).join('');
+      set(hero,P.hero); set(place,P.place); set(problem,P.problem); set(moral,P.moral);
+    }
+    fill();
+
+    modeTabs.addEventListener('click', e=>{
+      const b=e.target.closest('.tab'); if(!b) return;
+      modeTabs.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      b.classList.add('active'); mode=b.dataset.mode;
+    });
+
+    function generate(){
+      const h=hero.value, p=place.value, pr=problem.value, mo=moral.value;
+      const P=M.STORY_PARTS;
+      let text='';
+      if(mode==='comedy'){
+        text=[
+          `${pick(OPENERS)}`,
+          `${h} كان ${p}، وكان ماشي على خطة واضحة جدًا: مفيش خطة. وفجأة… ${pr}.`,
+          `${h} وقف ثانية وقال: «عادي، دي حاجة بسيطة». وبعدين حاول يحلها بطريقته، فزادت المشكلة أكتر.`,
+          `حاول تاني، وبرضه فشل. وفي المحاولة التالتة، ${pick(P.twist)}.`,
+          `في الآخر، ${h} اكتشف إن الحل كان في أبسط حاجة ممكنة، بس كان محتاج يبصّ بعيد عن المشكلة شوية عشان يشوفها.`,
+          `وخلاص، القصة خلصت على خير — ${mo}.`
+        ].join('\n\n');
+      } else {
+        text=[
+          `${pick(KID_OPENERS)} كان ${h} ${p}.`,
+          `كان اليوم هادي، لحد ما ${pr}. ${h} خاف شوية، وبعدين قال: «لازم أفكر».`,
+          `جرّب ${h} يحل المشكلة لوحده، ما عرفش. جرّب تاني، وما عرفش.`,
+          `فكر ${h} إنه يطلب مساعدة، وفعلًا جه حد يساعده، واتفقوا يحلوها مع بعض.`,
+          `وبهدوء وصبر، المشكلة اتحلت، و${h} بقى مبسوط جدًا لأنه ما استسلمش.`,
+          `وقبل ما ${h} ينام، قال لنفسه: «${mo}».`,
+          `وخلصت الحكاية، وتاني يوم كان يوم جديد وجميل.`
+        ].join('\n\n');
+      }
+      out.innerHTML=`<div class="spread" style="margin-bottom:8px"><h3 class="small">${mode==='comedy'?'حكاية كوميدية':'حكاية قبل النوم'}</h3><span class="badge gray">${new Date().toLocaleDateString('ar-EG')}</span></div>
+        <div class="story">${text}</div>`;
+      out.dataset.text=text;
+    }
+
+    root.querySelector('#stGen').addEventListener('click', generate);
+    root.querySelector('#stCopy').addEventListener('click', ()=>M.copy(out.dataset.text||''));
+    root.querySelector('#stDl').addEventListener('click', ()=>{
+      const blob=new Blob([out.dataset.text||''],{type:'text/plain;charset=utf-8'});
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(blob); a.download='hekaya.txt'; a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+    });
+    generate();
+  };
+})();
+
+/* ===== sections/seven.js ===== */
+/* ٧ — قسم في انتظار التوضيح */
+(function(){
+  const M = window.MAHAN;
+  M.views.seven = function(root){
+    root.innerHTML = `
+      <div class="section-head">
+        <span class="eyebrow">القسم ٠٧</span>
+        <h1>قسم ٧ — مكانه محفوظ</h1>
+        <p>القسم ده لسه محتاج توضيح من صاحب الموقع، فمسيبين مكانه جاهز في الموقع بدل ما نحطه بالتخمين.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>إيه اللي ناقص؟</h3><p>الاسم اللي وصلنا: «مقاويل إسرائيلية» — والمعنى مش واضح.</p></div><span class="badge gray">قيد التوضيح</span></div>
+        <p class="small muted">الاحتمالات اللي في دماغنا، وأي واحدة تتأكد ننفّذها في نفس اليوم:</p>
+        <div class="stack" style="gap:8px;margin-top:8px">
+          <div class="card flat"><b>١. قسم عن الإسرائيليات</b> — حكايات أهل الكتاب اللي دخلت كتب التفسير والأخبار، مع تمييز الصحيح من الضعيف.</div>
+          <div class="card flat"><b>٢. مقولات وأقوال مشهورة</b> — جُمل بتتقال كتير ومصدرها غلط، وتصحيحها.</div>
+          <div class="card flat"><b>٣. حاجة تانية خالص</b> — زي قسم مقاولات أو خامات، أو اسم شركة.</div>
+        </div>
+        <div class="note gold" style="margin-top:14px">بمجرد ما التوضيح يوصل، القسم هيتعمله صفحة كاملة بنفس شكل باقي الأقسام.</div>
+      </div>`;
+  };
+})();
+
+/* ===== app.js ===== */
+/* مِهَن — التطبيق: التوجيه، التصميم العام، والمساعدة */
+(function(){
+  const MAHAN = window.MAHAN = window.MAHAN || {};
+  MAHAN.views = MAHAN.views || {};
+
+  /* ---------- helpers ---------- */
+  MAHAN.h = function(html){ const t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstElementChild; };
+  MAHAN.esc = function(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); };
+  MAHAN.store = {
+    get(k, d){ try{ const v=localStorage.getItem('mahan:'+k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+    set(k, v){ try{ localStorage.setItem('mahan:'+k, JSON.stringify(v)); }catch(e){} }
+  };
+  MAHAN.toast = function(msg){
+    let el=document.getElementById('toast');
+    if(!el){ el=MAHAN.h('<div id="toast" style="position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;max-width:90vw;background:var(--surface-2);border:1px solid var(--line-strong);color:var(--text);padding:10px 18px;border-radius:999px;font-size:13.5px;z-index:200;box-shadow:var(--shadow);opacity:0;transition:.25s"></div>'); document.body.appendChild(el); }
+    el.textContent = msg; el.style.opacity='1'; el.style.transform='translateY(0)';
+    clearTimeout(el._t); el._t=setTimeout(()=>{ el.style.opacity='0'; }, 1900);
+  };
+  MAHAN.copy = async function(text){
+    try{ await navigator.clipboard.writeText(text); MAHAN.toast('اتنسخ: '+text); }
+    catch(e){
+      const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); MAHAN.toast('اتنسخ'); }catch(_){ MAHAN.toast('مش قادر أنسخ'); }
+      ta.remove();
+    }
+  };
+  MAHAN.copyBtn = function(text, label){
+    return '<button class="btn sm ghost" data-copy="'+MAHAN.esc(text)+'">'+(label||'نسخ')+'</button>';
+  };
+  document.addEventListener('click', e=>{
+    const b=e.target.closest('[data-copy]'); if(b){ MAHAN.copy(b.getAttribute('data-copy')); }
+  });
+
+  /* ---------- navigation ---------- */
+  function buildNav(){
+    const nav=document.getElementById('nav');
+    nav.innerHTML = '<a href="#/">الرئيسية</a>' + MAHAN.SECTIONS.map(s=>
+      '<a href="'+s.route+'" data-sec="'+s.id+'">'+s.num+' · '+s.title+'</a>').join('');
+  }
+  function setActive(hash){
+    const id=(hash||'#/').replace('#/','').split('/')[0]||'home';
+    document.querySelectorAll('#nav a').forEach(a=>{
+      const target=(a.getAttribute('href')||'').replace('#/','')||'home';
+      a.classList.toggle('active', target===id || (id==='home'&&target===''));
+    });
+  }
+
+  /* ---------- router ---------- */
+  function route(){
+    const raw=(location.hash||'#/').replace('#/','');
+    const [sec, sub] = raw.split('/');
+    const app=document.getElementById('app');
+    const view = MAHAN.views[sec||'home'] || MAHAN.views.home;
+    app.innerHTML='';
+    window.scrollTo({top:0,behavior:'instant'});
+    try{ view(app, sub||null); }
+    catch(err){ app.innerHTML='<div class="card"><h3>حصل خطأ</h3><p class="muted">'+MAHAN.esc(err.message)+'</p></div>'; console.error(err); }
+    setActive(location.hash);
+    document.getElementById('nav').classList.remove('open');
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---------- theme ---------- */
+  function initTheme(){
+    const saved=MAHAN.store.get('theme', null);
+    document.documentElement.setAttribute('data-theme', saved || 'dark');
+    document.getElementById('themeBtn').addEventListener('click', ()=>{
+      const cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+      document.documentElement.setAttribute('data-theme', cur);
+      MAHAN.store.set('theme', cur);
+    });
+    document.getElementById('menuBtn').addEventListener('click', ()=>{
+      document.getElementById('nav').classList.toggle('open');
+    });
+  }
+
+  /* ---------- misc utilities ---------- */
+  MAHAN.pad = n => String(n).padStart(2,'0');
+  MAHAN.num = n => (isFinite(n)? Number(n).toLocaleString('en-US') : '—');
+  MAHAN.cairoTime = function(iso){
+    if(!iso) return '';
+    const d = new Date(iso.endsWith('Z')||iso.includes('+') ? iso : iso+'Z');
+    if(isNaN(d)) return '';
+    return new Intl.DateTimeFormat('ar-EG',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo',hour12:true}).format(d);
+  };
+  MAHAN.cairoDate = function(iso){
+    if(!iso) return '';
+    const d = new Date(iso.endsWith('Z')||iso.includes('+') ? iso : iso+'Z');
+    if(isNaN(d)) return '';
+    return new Intl.DateTimeFormat('ar-EG',{weekday:'short',day:'2-digit',month:'2-digit',timeZone:'Africa/Cairo'}).format(d);
+  };
+
+  document.addEventListener('DOMContentLoaded', ()=>{ buildNav(); initTheme(); route(); });
+})();
+
+</script>
+</body>
+</html>
